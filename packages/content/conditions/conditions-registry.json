@@ -1,0 +1,286 @@
+{
+  "hypertension": {
+    "id": "hypertension",
+    "name": "Essential Hypertension",
+    "category": "cardiovascular",
+    "isFatal": false,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 5 },
+        { "atMinute": 120, "value": 5 }
+      ]
+    }
+  },
+  "type2-diabetes": {
+    "id": "type2-diabetes",
+    "name": "Type 2 Diabetes Mellitus",
+    "category": "endocrine",
+    "isFatal": false
+  },
+  "anterior-stemi": {
+    "id": "anterior-stemi",
+    "name": "Anterior ST-Elevation Myocardial Infarction",
+    "category": "cardiovascular",
+    "isFatal": true,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 5 },
+        { "atMinute": 30, "value": 15 },
+        { "atMinute": 60, "value": 20 },
+        { "atMinute": 90, "value": 10 },
+        { "atMinute": 120, "value": -50 }
+      ],
+      "oxygenSaturation": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 60, "value": -4 },
+        { "atMinute": 90, "value": -8 },
+        { "atMinute": 120, "value": -15 }
+      ],
+      "painScore": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 60, "value": 1 },
+        { "atMinute": 120, "value": 2 }
+      ]
+    },
+    "thresholdEvents": [
+      {
+        "vital": "heartRate",
+        "operator": "lte",
+        "value": 35,
+        "eventNodeId": "vf-arrest-event"
+      },
+      {
+        "vital": "oxygenSaturation",
+        "operator": "lte",
+        "value": 85,
+        "eventNodeId": "respiratory-failure-event"
+      }
+    ]
+  },
+  "triple-vessel-disease": {
+    "id": "triple-vessel-disease",
+    "name": "Three-Vessel Coronary Artery Disease",
+    "category": "cardiovascular",
+    "isFatal": false,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 2 },
+        { "atMinute": 120, "value": 8 }
+      ]
+    }
+  },
+  "cardiogenic-shock": {
+    "id": "cardiogenic-shock",
+    "name": "Cardiogenic Shock",
+    "category": "cardiovascular",
+    "isFatal": true,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 20 },
+        { "atMinute": 30, "value": 40 },
+        { "atMinute": 60, "value": -60 }
+      ],
+      "oxygenSaturation": [
+        { "atMinute": 0, "value": -5 },
+        { "atMinute": 30, "value": -12 },
+        { "atMinute": 60, "value": -25 }
+      ]
+    },
+    "thresholdEvents": [
+      {
+        "vital": "heartRate",
+        "operator": "lte",
+        "value": 20,
+        "eventNodeId": "vf-arrest-event"
+      }
+    ]
+  },
+  "ectopic-pregnancy": {
+    "id": "ectopic-pregnancy",
+    "name": "Ectopic Pregnancy (Tubal)",
+    "category": "obstetric",
+    "isFatal": true,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 10 },
+        { "atMinute": 30, "value": 20 },
+        { "atMinute": 60, "value": 35 }
+      ],
+      "bloodPressure.systolic": [
+        { "atMinute": 0, "value": -8 },
+        { "atMinute": 30, "value": -20 },
+        { "atMinute": 60, "value": -45 }
+      ],
+      "oxygenSaturation": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 30, "value": -2 },
+        { "atMinute": 60, "value": -6 }
+      ],
+      "painScore": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 30, "value": 2 },
+        { "atMinute": 60, "value": 4 }
+      ]
+    },
+    "thresholdEvents": [
+      {
+        "vital": "bloodPressure.systolic",
+        "operator": "lte",
+        "value": 80,
+        "eventNodeId": "haemorrhagic-shock-event"
+      }
+    ]
+  },
+  "intraperitoneal-haemorrhage": {
+    "id": "intraperitoneal-haemorrhage",
+    "name": "Intraperitoneal Haemorrhage",
+    "category": "obstetric",
+    "isFatal": true,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 25 },
+        { "atMinute": 20, "value": 50 },
+        { "atMinute": 40, "value": -80 }
+      ],
+      "bloodPressure.systolic": [
+        { "atMinute": 0, "value": -20 },
+        { "atMinute": 20, "value": -50 },
+        { "atMinute": 40, "value": -80 }
+      ]
+    }
+  },
+  "community-acquired-pneumonia": {
+    "id": "community-acquired-pneumonia",
+    "name": "Community-Acquired Pneumonia (Bacterial)",
+    "category": "respiratory",
+    "isFatal": false,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 5 },
+        { "atMinute": 60, "value": 10 },
+        { "atMinute": 120, "value": 15 }
+      ],
+      "oxygenSaturation": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 60, "value": -2 },
+        { "atMinute": 120, "value": -4 }
+      ],
+      "painScore": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 60, "value": 1 }
+      ]
+    }
+  },
+  "placental-abruption": {
+    "id": "placental-abruption",
+    "name": "Major Placental Abruption",
+    "category": "obstetric",
+    "isFatal": true,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 10 },
+        { "atMinute": 30, "value": 22 },
+        { "atMinute": 60, "value": 35 }
+      ],
+      "bloodPressure.systolic": [
+        { "atMinute": 0, "value": -5 },
+        { "atMinute": 30, "value": -22 },
+        { "atMinute": 60, "value": -42 }
+      ],
+      "oxygenSaturation": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 30, "value": -2 },
+        { "atMinute": 60, "value": -6 }
+      ],
+      "painScore": [
+        { "atMinute": 0, "value": 0 },
+        { "atMinute": 30, "value": 1 },
+        { "atMinute": 60, "value": 2 }
+      ]
+    }
+  },
+  "preeclampsia-severe": {
+    "id": "preeclampsia-severe",
+    "name": "Preeclampsia with Severe Features",
+    "category": "obstetric",
+    "isFatal": true,
+    "vitalProgression": {
+      "bloodPressure.systolic": [
+        { "atMinute": 0, "value": 5 },
+        { "atMinute": 30, "value": 18 },
+        { "atMinute": 60, "value": 30 }
+      ],
+      "heartRate": [
+        { "atMinute": 0, "value": 3 },
+        { "atMinute": 60, "value": 8 }
+      ]
+    },
+    "thresholdEvents": [
+      {
+        "vital": "bloodPressure.systolic",
+        "operator": "gte",
+        "value": 180,
+        "eventNodeId": "eclampsia-event"
+      }
+    ]
+  },
+  "early-sepsis": {
+    "id": "early-sepsis",
+    "name": "Early Sepsis (Sepsis-3 Criteria Met)",
+    "category": "infectious",
+    "isFatal": true,
+    "vitalProgression": {
+      "heartRate": [
+        { "atMinute": 0, "value": 10 },
+        { "atMinute": 30, "value": 20 },
+        { "atMinute": 60, "value": 35 },
+        { "atMinute": 90, "value": -60 }
+      ],
+      "bloodPressure.systolic": [
+        { "atMinute": 0, "value": -5 },
+        { "atMinute": 30, "value": -15 },
+        { "atMinute": 60, "value": -30 },
+        { "atMinute": 90, "value": -50 }
+      ],
+      "oxygenSaturation": [
+        { "atMinute": 0, "value": -2 },
+        { "atMinute": 30, "value": -5 },
+        { "atMinute": 60, "value": -10 }
+      ],
+      "temperature": [
+        { "atMinute": 0, "value": 0.3 },
+        { "atMinute": 60, "value": 0.5 }
+      ]
+    },
+    "thresholdEvents": [
+      {
+        "vital": "bloodPressure.systolic",
+        "operator": "lte",
+        "value": 90,
+        "eventNodeId": "septic-shock-event"
+      }
+    ]
+  },
+  "feline-uti": {
+    "id": "feline-uti",
+    "name": "Feline Bacterial Urinary Tract Infection",
+    "category": "urologic",
+    "isFatal": false,
+    "vitalProgression": {
+      "temperature": [
+        { "atMinute": 0, "value": 0.2 },
+        { "atMinute": 60, "value": 0.3 }
+      ],
+      "heartRate": [
+        { "atMinute": 0, "value": 5 },
+        { "atMinute": 60, "value": 10 }
+      ]
+    }
+  },
+  "canine-malassezia-otitis": {
+    "id": "canine-malassezia-otitis",
+    "name": "Malassezia Otitis Externa (Canine)",
+    "category": "dermatologic",
+    "isFatal": false
+  }
+}

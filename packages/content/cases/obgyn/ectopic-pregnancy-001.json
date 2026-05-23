@@ -1,0 +1,923 @@
+{
+  "id": "ectopic-pregnancy-001",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Pain at 7 Weeks",
+    "specialty": "obstetrics",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 25,
+    "tags": [
+      "ectopic",
+      "early pregnancy",
+      "pelvic pain",
+      "hCG",
+      "TVUS",
+      "haemorrhage"
+    ],
+    "author": "emulos-content-team",
+    "expansionPack": "ob-gyn-pack-01",
+    "requiredEngineVersion": ">=1.0.0"
+  },
+  "patient": {
+    "demographics": {
+      "name": "Priya Nair",
+      "age": 28,
+      "sex": "female",
+      "weight": 62,
+      "occupation": "Physiotherapist"
+    },
+    "initialVitals": {
+      "heartRate": 96,
+      "bloodPressure": {
+        "systolic": 108,
+        "diastolic": 68
+      },
+      "respiratoryRate": 18,
+      "temperature": 37.1,
+      "oxygenSaturation": 99,
+      "consciousness": "alert",
+      "painScore": 6
+    },
+    "conditions": {
+      "active": [],
+      "hidden": [
+        {
+          "conditionId": "ectopic-pregnancy",
+          "severity": "severe"
+        }
+      ]
+    },
+    "riskFactors": [
+      "prior-PID",
+      "prior-chlamydia-infection",
+      "ipsilateral-tubal-surgery"
+    ]
+  },
+  "scoring": {
+    "maxScore": 1000,
+    "passingScore": 600,
+    "gradeThresholds": {
+      "S": 950,
+      "A": 850,
+      "B": 700,
+      "C": 600
+    },
+    "timeBonuses": [
+      {
+        "gameTimeThreshold": 45,
+        "bonus": 150,
+        "label": "Diagnosis and definitive management within 45 minutes — Exceptional"
+      },
+      {
+        "gameTimeThreshold": 75,
+        "bonus": 75,
+        "label": "Management within 75 minutes"
+      }
+    ],
+    "criticalActions": [
+      {
+        "actionId": "obtain-urine-hcg",
+        "points": 75,
+        "isMandatory": true,
+        "label": "Urine pregnancy test obtained early"
+      },
+      {
+        "actionId": "serum-hcg-ordered",
+        "points": 75,
+        "isMandatory": true,
+        "label": "Quantitative serum β-hCG ordered"
+      },
+      {
+        "actionId": "tvus-ordered",
+        "points": 150,
+        "isMandatory": true,
+        "label": "Transvaginal ultrasound performed"
+      },
+      {
+        "actionId": "iv-access-established",
+        "points": 50,
+        "isMandatory": false,
+        "label": "IV access established and bloods drawn"
+      },
+      {
+        "actionId": "rh-status-checked",
+        "points": 50,
+        "isMandatory": true,
+        "label": "Rh blood type checked (anti-D prophylaxis)"
+      },
+      {
+        "actionId": "ectopic-diagnosis-confirmed",
+        "points": 200,
+        "isMandatory": true,
+        "label": "Ectopic pregnancy correctly identified"
+      },
+      {
+        "actionId": "ob-consult-activated",
+        "points": 200,
+        "isMandatory": true,
+        "label": "Obstetrics/gynaecology consulted urgently"
+      },
+      {
+        "actionId": "iv-fluids-resus",
+        "points": 50,
+        "isMandatory": false,
+        "label": "IV fluid resuscitation initiated"
+      },
+      {
+        "actionId": "anti-d-given",
+        "points": 50,
+        "isMandatory": false,
+        "label": "Anti-D immunoglobulin administered (Rh negative)"
+      }
+    ],
+    "modifiers": [
+      {
+        "id": "ruptured-before-diagnosis",
+        "description": "Patient ruptured before ectopic was considered — delayed recognition",
+        "type": "multiplier",
+        "value": 0.6
+      },
+      {
+        "id": "sent-home-ectopic",
+        "description": "Patient discharged without appropriate ectopic workup",
+        "type": "flat-delta",
+        "value": -300
+      }
+    ]
+  },
+  "nodes": {
+    "start": {
+      "id": "start",
+      "type": "presentation",
+      "text": "You are the emergency department registrar on a morning shift.\n\nPriya Nair, 28, is brought in by her partner. She is a physiotherapist presenting with a 2-day history of right-sided pelvic pain that worsened acutely an hour ago. She has had some light vaginal spotting since yesterday.\n\nHer last menstrual period was approximately 7 weeks ago. She reports her periods are usually regular. She is not currently using contraception.\n\nOn first impression: she is pale, sitting hunched over, and appears uncomfortable. She rates her pain 6/10 at rest.\n\nVitals: HR 96 | BP 108/68 | RR 18 | SpO₂ 99% | Temp 37.1°C | Pain 6/10\n\nWhat is your first priority?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "start-urine-hcg",
+          "text": "Order a urine pregnancy test immediately while taking a brief history",
+          "nextNodeId": "history-and-hcg",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "obtain-urine-hcg",
+              "points": 75,
+              "reason": "Urine pregnancy test ordered immediately — the single most important initial step in any woman of reproductive age with pelvic pain",
+              "category": "critical-action"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "start-history-only",
+          "text": "Take a full history before ordering any tests",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        },
+        {
+          "id": "start-exam-first",
+          "text": "Perform an abdominal examination immediately",
+          "nextNodeId": "early-exam-node",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "exam-before-hcg",
+              "points": -20,
+              "reason": "Examination without first checking pregnancy status risks anchoring on musculoskeletal causes and delaying critical workup",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "start-analgesia-first",
+          "text": "Administer analgesia first to make the patient more comfortable",
+          "nextNodeId": "history-hub",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "analgesia-before-workup",
+              "points": -15,
+              "reason": "Analgesia is appropriate but should not precede confirming pregnancy status in a woman of reproductive age with pelvic pain",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "history-and-hcg": {
+      "id": "history-and-hcg",
+      "type": "history",
+      "text": "While the urine pregnancy test is being processed (result in ~5 minutes), you take a targeted history.\n\nPriya tells you the pain started as a dull right-sided ache 2 days ago and has become much sharper over the last hour. It radiates to her right shoulder tip intermittently. She has had light brownish spotting but no heavy bleeding.\n\nShe has no urinary or bowel symptoms. She feels slightly lightheaded when standing.\n\nWhat history would you like to focus on next?",
+      "effects": [
+        {
+          "type": "add_history_item",
+          "itemId": "chief-complaint-gathered"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask-ob-history",
+          "text": "Detailed obstetric and gynaecological history (LMP, prior pregnancies, STI history)",
+          "nextNodeId": "ob-history-detail",
+          "timeCost": 5,
+          "effects": [],
+          "condition": null
+        },
+        {
+          "id": "skip-to-hcg-result",
+          "text": "Skip further history and wait for the urine pregnancy test result",
+          "nextNodeId": "urine-hcg-result",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "skipped-ob-history",
+              "points": -25,
+              "reason": "OB history (LMP, prior pregnancies, STI risk) is essential to risk-stratify for ectopic pregnancy before the result is back",
+              "category": "penalty"
+            }
+          ],
+          "condition": {
+            "op": "test_ordered",
+            "testId": "urine-pregnancy-test"
+          }
+        }
+      ]
+    },
+    "history-hub": {
+      "id": "history-hub",
+      "type": "history",
+      "text": "Priya is cooperative but uncomfortable. She reports right-sided pelvic pain, worsening over the last hour, with intermittent right shoulder-tip pain. Light vaginal spotting started yesterday. Her LMP was approximately 7 weeks ago.\n\nWhat aspects of history do you want to explore?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "ask-ob-history-from-hub",
+          "text": "Obstetric and gynaecological history (LMP, prior pregnancies, STI history)",
+          "nextNodeId": "ob-history-detail",
+          "timeCost": 5,
+          "effects": [],
+          "condition": null
+        },
+        {
+          "id": "order-hcg-from-hub",
+          "text": "Order a urine pregnancy test now",
+          "nextNodeId": "history-and-hcg",
+          "timeCost": 2,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "obtain-urine-hcg",
+              "points": 75,
+              "reason": "Urine pregnancy test ordered — essential first step in any woman of reproductive age with pelvic pain",
+              "category": "critical-action"
+            }
+          ],
+          "condition": {
+            "op": "test_ordered",
+            "testId": "urine-pregnancy-test"
+          }
+        }
+      ]
+    },
+    "ob-history-detail": {
+      "id": "ob-history-detail",
+      "type": "history",
+      "text": "Priya's OB/GYN history:\n\n• G1P0 — one prior pregnancy ending in spontaneous miscarriage at 8 weeks, 2 years ago\n• LMP: approximately 7 weeks ago; usually regular (28-day cycles)\n• Not using contraception; actively trying to conceive\n• History of pelvic inflammatory disease 3 years ago (treated with antibiotics)\n• Chlamydia infection 4 years ago (treated)\n• No known laparoscopic or tubal surgery\n• No current IUD\n\nShe is not aware of whether she is Rh positive or negative.\n\nThis history significantly elevates your concern for ectopic pregnancy. You now have a clear picture of her risk factors.\n\nWhat do you do next?",
+      "effects": [
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "ob-history-complete"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "pid-history-known"
+        },
+        {
+          "type": "add_history_item",
+          "itemId": "ob-risk-factors-gathered"
+        }
+      ],
+      "choices": [
+        {
+          "id": "proceed-to-hcg-result",
+          "text": "Check the urine pregnancy test result (it should be ready)",
+          "nextNodeId": "urine-hcg-result",
+          "timeCost": 2,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "obtain-urine-hcg",
+              "points": 75,
+              "reason": "Urine hCG ordered after history — good practice, though slightly delayed",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "serum-hcg-ordered",
+              "points": 75,
+              "reason": "Quantitative serum β-hCG ordered — essential for discriminatory zone interpretation",
+              "category": "critical-action"
+            }
+          ],
+          "condition": {
+            "op": "test_ordered",
+            "testId": "urine-pregnancy-test"
+          }
+        }
+      ]
+    },
+    "early-exam-node": {
+      "id": "early-exam-node",
+      "type": "examination",
+      "text": "Abdominal examination:\n\n• Abdomen soft, non-distended\n• Marked tenderness in the right iliac fossa and suprapubic region\n• Mild voluntary guarding in the right lower quadrant\n• No peritonism on percussion\n• Bowel sounds present\n\nPelvic examination (deferred — you choose not to perform it without knowing the pregnancy status first, which is appropriate).\n\nThe findings are consistent with a right adnexal process. You should now establish the pregnancy status before proceeding.",
+      "effects": [
+        {
+          "type": "add_examination_finding",
+          "findingId": "right-iliac-fossa-tenderness"
+        }
+      ],
+      "choices": [
+        {
+          "id": "order-hcg-after-exam",
+          "text": "Order a urine pregnancy test now",
+          "nextNodeId": "history-hub",
+          "timeCost": 2,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "obtain-urine-hcg",
+              "points": 75,
+              "reason": "Urine hCG ordered — essential in any woman of reproductive age with pelvic pain",
+              "category": "critical-action"
+            }
+          ],
+          "condition": {
+            "op": "test_ordered",
+            "testId": "urine-pregnancy-test"
+          }
+        }
+      ]
+    },
+    "urine-hcg-result": {
+      "id": "urine-hcg-result",
+      "type": "result",
+      "text": "URINE PREGNANCY TEST RESULT\n————————————————\nResult: POSITIVE\n\nPriya Nair is pregnant.\n\nYou now have a confirmed positive pregnancy test in a woman with:\n• 7 weeks amenorrhoea\n• Right-sided pelvic pain (acute worsening)\n• Right shoulder-tip pain (possible diaphragmatic irritation from haemoperitoneum)\n• Vaginal spotting\n• Prior PID and chlamydia (major risk factors for ectopic)\n• HR 96, BP 108/68 (borderline low)\n\nEctopic pregnancy must be excluded urgently. What do you do next?",
+      "effects": [
+        {
+          "type": "result_test",
+          "testId": "urine-pregnancy-test"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "pregnancy-confirmed"
+        }
+      ],
+      "choices": [
+        {
+          "id": "order-tvus-and-bloods",
+          "text": "Order transvaginal ultrasound (TVUS) urgently and draw bloods (serum β-hCG, CBC, blood type)",
+          "nextNodeId": "bloods-and-tvus-ordered",
+          "timeCost": 10,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "tvus-ordered",
+              "points": 150,
+              "reason": "TVUS ordered urgently — the definitive imaging modality for first-trimester pregnancy localisation",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "serum-hcg-ordered",
+              "points": 75,
+              "reason": "Quantitative serum β-hCG ordered for discriminatory zone interpretation",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "rh-status-checked",
+              "points": 50,
+              "reason": "Rh blood type checked — essential for anti-D prophylaxis decision",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "iv-access-established",
+              "points": 50,
+              "reason": "IV access and bloods drawn — appropriate preparation for potential surgical emergency",
+              "category": "critical-action"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "order-taus-only",
+          "text": "Order a transabdominal ultrasound (it's quicker to arrange)",
+          "nextNodeId": "taus-limited-result",
+          "timeCost": 3,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "taus-instead-of-tvus",
+              "points": -50,
+              "reason": "Transabdominal ultrasound alone is insufficient for first-trimester evaluation — TVUS has significantly higher sensitivity for early ectopic and IUP localisation",
+              "category": "penalty"
+            }
+          ],
+          "condition": {
+            "op": "test_ordered",
+            "testId": "transabdominal-ultrasound"
+          }
+        },
+        {
+          "id": "reassure-discharge",
+          "text": "Reassure her this is likely a threatened miscarriage and discharge with GP follow-up",
+          "nextNodeId": "dangerous-discharge",
+          "timeCost": 10,
+          "effects": [
+            {
+              "type": "apply_score_modifier",
+              "modifierId": "sent-home-ectopic"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "dangerous-early-discharge",
+              "points": -200,
+              "reason": "Discharging a haemodynamically compromised pregnant patient with risk factors for ectopic and acute pelvic pain without imaging is dangerous and contrary to evidence-based guidelines",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "obs-consult-before-imaging",
+          "text": "Call obstetrics immediately before any further workup",
+          "nextNodeId": "early-obs-consult",
+          "timeCost": 5,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "dangerous-discharge": {
+      "id": "dangerous-discharge",
+      "type": "outcome",
+      "outcomeId": "outcome-discharge-catastrophe",
+      "text": "Priya is discharged home with a diagnosis of threatened miscarriage and advice to follow up with her GP in 3–5 days.\n\nSix hours later, she returns by ambulance in haemorrhagic shock. She had a ruptured right fallopian tube. She required emergency laparotomy, salpingectomy, and 4 units of packed red blood cells.\n\nA diagnosis of ectopic pregnancy was missed at the initial presentation.\n\nThis outcome reflects a failure to apply systematic clinical reasoning. In any pregnant patient with acute pelvic pain, risk factors for ectopic, and heamodynamic instability, ectopic pregnancy must be excluded with imaging before discharge — not assumed to be benign.",
+      "effects": []
+    },
+    "early-obs-consult": {
+      "id": "early-obs-consult",
+      "type": "decision",
+      "text": "You call the obstetrics registrar on-call. They are busy in theatre and advise you to complete the initial workup and call back with results.\n\nThey say: 'Get a TVUS and serum β-hCG and call me with the results. If she deteriorates haemodynamically, call me straight away.'\n\nWhat do you do now?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "follow-obs-advice-tvus",
+          "text": "Order TVUS and serum β-hCG as advised, plus CBC and blood type",
+          "nextNodeId": "bloods-and-tvus-ordered",
+          "timeCost": 10,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "tvus-ordered",
+              "points": 150,
+              "reason": "TVUS ordered urgently for first-trimester localisation",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "serum-hcg-ordered",
+              "points": 75,
+              "reason": "Quantitative serum β-hCG ordered",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "rh-status-checked",
+              "points": 50,
+              "reason": "Rh type checked for anti-D decision",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "iv-access-established",
+              "points": 50,
+              "reason": "IV access established",
+              "category": "critical-action"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "taus-limited-result": {
+      "id": "taus-limited-result",
+      "type": "result",
+      "text": "TRANSABDOMINAL ULTRASOUND REPORT\n————————————————————\nUterus: Anteverted, non-gravid appearance. No definite intrauterine gestational sac identified.\nRight adnexa: Possible heterogeneous area, difficult to characterise — limited view due to body habitus and early gestational age.\nLeft adnexa: Normal.\nPouch of Douglas: Cannot adequately assess for free fluid on this view.\n\nREPORT: Inconclusive. Recommend transvaginal ultrasound for further evaluation.\n\nAs expected, the transabdominal ultrasound has not answered the question. TVUS is required. What do you do now?",
+      "effects": [
+        {
+          "type": "result_test",
+          "testId": "transabdominal-ultrasound"
+        }
+      ],
+      "choices": [
+        {
+          "id": "escalate-to-tvus",
+          "text": "Order TVUS now (as recommended), plus serum β-hCG, CBC, and Rh blood type",
+          "nextNodeId": "bloods-and-tvus-ordered",
+          "timeCost": 10,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "tvus-ordered",
+              "points": 150,
+              "reason": "TVUS ordered after inconclusive TAUS — recognised the limitation and escalated correctly",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "serum-hcg-ordered",
+              "points": 75,
+              "reason": "Serum β-hCG ordered",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "rh-status-checked",
+              "points": 50,
+              "reason": "Rh type checked",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "iv-access-established",
+              "points": 50,
+              "reason": "IV access established",
+              "category": "critical-action"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "bloods-and-tvus-ordered": {
+      "id": "bloods-and-tvus-ordered",
+      "type": "investigation",
+      "text": "You have ordered TVUS, serum β-hCG, CBC, and Rh blood type. The ultrasound technician will be with her in approximately 20–25 minutes. Blood results will take 30–45 minutes.\n\nPriya is in the resuscitation bay. Her vitals just now: HR 102 | BP 102/64 | Pain 7/10.\n\nHer blood pressure is trending down and her heart rate is trending up. You are concerned about haemodynamic compromise.\n\nWhile waiting for imaging, what do you do?",
+      "effects": [
+        {
+          "type": "adjust_vital",
+          "vital": "heartRate",
+          "delta": 6
+        },
+        {
+          "type": "adjust_vital",
+          "vital": "bloodPressure.systolic",
+          "delta": -6
+        }
+      ],
+      "choices": [
+        {
+          "id": "establish-iv-fluid",
+          "text": "Establish large-bore IV access and start IV fluid resuscitation",
+          "nextNodeId": "resus-in-progress",
+          "timeCost": 8,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "iv-fluids-resus",
+              "points": 50,
+              "reason": "IV fluid resuscitation initiated — appropriate supportive care while awaiting imaging",
+              "category": "critical-action"
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "heartRate",
+              "delta": -5
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "bloodPressure.systolic",
+              "delta": 8
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "wait-for-imaging",
+          "text": "Continue monitoring and wait for TVUS result before intervening further",
+          "nextNodeId": "vitals-deteriorating",
+          "timeCost": 20,
+          "effects": [
+            {
+              "type": "adjust_vital",
+              "vital": "heartRate",
+              "delta": 12
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "bloodPressure.systolic",
+              "delta": -14
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "painScore",
+              "delta": 2
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "resus-in-progress": {
+      "id": "resus-in-progress",
+      "type": "decision",
+      "text": "You have established IV access. 500 mL of normal saline is running. Priya's vitals stabilise slightly: HR 100 | BP 106/66.\n\nThe TVUS technician arrives. You need to be in the room for the result. What do you want to address before the scan?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "call-obs-now",
+          "text": "Call the obstetrics registrar to update them on the clinical picture",
+          "nextNodeId": "tvus-result",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "ob-consult-activated",
+              "points": 200,
+              "reason": "Obstetrics notified early — this is a potential surgical emergency requiring senior team involvement",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "obs-team-notified"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "go-straight-to-scan",
+          "text": "Go straight to the TVUS (you can call OB after you have results)",
+          "nextNodeId": "tvus-result",
+          "timeCost": 2,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "vitals-deteriorating": {
+      "id": "vitals-deteriorating",
+      "type": "event",
+      "text": "URGENT: Priya becomes acutely more unwell.\n\nRepeat vitals: HR 118 | BP 86/52 | RR 22 | SpO₂ 97% | Pain 9/10\n\nShe is pale, diaphoretic, and reports sudden severe lower abdominal pain. She is becoming lightheaded.\n\nThis is haemodynamic compromise. The clinical picture is consistent with a ruptured ectopic pregnancy with haemoperitoneum.\n\nThis is a surgical emergency. What do you do immediately?",
+      "effects": [
+        {
+          "type": "add_condition",
+          "conditionId": "intraperitoneal-haemorrhage",
+          "severity": "severe"
+        },
+        {
+          "type": "apply_score_modifier",
+          "modifierId": "ruptured-before-diagnosis"
+        }
+      ],
+      "choices": [
+        {
+          "id": "emergency-resus-and-obs",
+          "text": "Crash call obstetrics, large-bore IV access x2, fluid resuscitation, type and cross-match, prepare for emergency theatre",
+          "nextNodeId": "emergency-surgical-pathway",
+          "timeCost": 10,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "ob-consult-activated",
+              "points": 200,
+              "reason": "Obstetrics called emergently — correctly recognised haemorrhagic shock and escalated to surgical team",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "iv-fluids-resus",
+              "points": 50,
+              "reason": "IV resuscitation initiated in haemorrhagic shock",
+              "category": "critical-action"
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "heartRate",
+              "delta": -10
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "bloodPressure.systolic",
+              "delta": 15
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "emergency-surgical-pathway": {
+      "id": "emergency-surgical-pathway",
+      "type": "outcome",
+      "outcomeId": "outcome-ruptured-managed",
+      "text": "The obstetrics team arrives immediately. Priya is taken to emergency theatre.\n\nIntra-operatively: Right fallopian tube ruptured with 800 mL haemoperitoneum. Emergency right salpingectomy performed. Blood transfusion given intra-operatively.\n\nPriya recovers in ICU overnight and is discharged on day 4.\n\nOutcome: Ectopic pregnancy managed surgically following rupture. The diagnosis was delayed — earlier imaging and stabilisation would have allowed for safer planned intervention. The patient survived due to appropriate escalation when deterioration was recognised, but the delay to imaging was a missed opportunity for pre-rupture diagnosis and potentially laparoscopic (fertility-sparing) management.",
+      "effects": []
+    },
+    "tvus-result": {
+      "id": "tvus-result",
+      "type": "result",
+      "text": "TRANSVAGINAL ULTRASOUND REPORT\n————————————————————\nUterus: Anteverted, 8 × 5 × 4 cm. Endometrial stripe thickened (15 mm). No definite intrauterine gestational sac identified. No yolk sac or embryo within the uterine cavity.\n\nRight adnexa: Heterogeneous ring-like structure (2.8 cm) adjacent to and separate from the right ovary — consistent with an adnexal mass. No cardiac activity identified within this structure.\n\nLeft adnexa: Normal. Left ovary unremarkable.\n\nFree fluid: Small-to-moderate volume of echogenic free fluid in the pouch of Douglas and extending to the right paracolic gutter — consistent with haemoperitoneum.\n\nIMPRESSION: No intrauterine pregnancy identified. Right adnexal mass with free haemoperitoneum. Findings are highly suspicious for RIGHT ECTOPIC PREGNANCY.\n\nβ-hCG (serum) is back: 4,200 mIU/mL — above the transvaginal discriminatory zone. A gestational sac should be visible with IUP at this level. None is seen.\n\nThis confirms the diagnosis. What is your management?",
+      "effects": [
+        {
+          "type": "result_test",
+          "testId": "transvaginal-ultrasound"
+        },
+        {
+          "type": "result_test",
+          "testId": "serum-beta-hcg"
+        },
+        {
+          "type": "result_test",
+          "testId": "cbc"
+        },
+        {
+          "type": "result_test",
+          "testId": "rh-blood-type"
+        },
+        {
+          "type": "reveal_condition",
+          "conditionId": "ectopic-pregnancy"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "ectopic-confirmed-on-imaging"
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "ectopic-diagnosis-confirmed",
+          "points": 200,
+          "reason": "Ectopic pregnancy correctly identified on TVUS + β-hCG above discriminatory zone",
+          "category": "critical-action"
+        }
+      ],
+      "choices": [
+        {
+          "id": "call-obs-urgent",
+          "text": "Call obstetrics urgently — this requires surgical or medical (methotrexate) management",
+          "nextNodeId": "obs-management-decision",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "ob-consult-activated",
+              "points": 200,
+              "reason": "Obstetrics consulted urgently with confirmed ectopic diagnosis",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "obs-team-notified"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "obs-team-notified"
+            }
+          }
+        },
+        {
+          "id": "update-obs-with-result",
+          "text": "Update the obstetrics registrar with these results — she is already aware",
+          "nextNodeId": "obs-management-decision",
+          "timeCost": 3,
+          "effects": [],
+          "condition": {
+            "op": "has_knowledge",
+            "knowledgeId": "obs-team-notified"
+          }
+        },
+        {
+          "id": "administer-methotrexate-now",
+          "text": "Administer methotrexate immediately without OB consultation",
+          "nextNodeId": "premature-methotrexate",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "methotrexate-without-consult",
+              "points": -100,
+              "reason": "Methotrexate is NOT an emergency physician's decision to make unilaterally — it requires OB consultation, haemodynamic stability assessment, and specific criteria (no rupture, hCG < 5,000). With free fluid on scan, rupture must be excluded first.",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "premature-methotrexate": {
+      "id": "premature-methotrexate",
+      "type": "outcome",
+      "outcomeId": "outcome-mtx-error",
+      "text": "You administer methotrexate without obstetric consultation.\n\nThe obstetrics registrar is called by nursing staff and arrives immediately. They review the ultrasound findings — the free fluid in the pouch of Douglas represents active haemoperitoneum. This patient has a RUPTURED ectopic pregnancy.\n\nMethotrexate is contraindicated in ruptured ectopic pregnancy. The patient requires emergency surgery, not medical management.\n\nPriya is taken emergently to theatre for laparoscopic salpingectomy. The delay caused by the methotrexate administration (and associated workup) added time to her definitive care.\n\nThis outcome reflects an important principle: methotrexate requires:\n• Haemodynamic stability\n• No evidence of rupture\n• hCG < 5,000 mIU/mL (relative)\n• OB/GYN consultation and consent\n• Patient ability to follow up reliably",
+      "effects": []
+    },
+    "obs-management-decision": {
+      "id": "obs-management-decision",
+      "type": "decision",
+      "text": "The obstetrics registrar arrives in the ED. She reviews your workup and agrees with the diagnosis: right ectopic pregnancy with small haemoperitoneum.\n\nVitals now: HR 100 | BP 106/68 | Pain 7/10\n\nShe says: 'She is haemodynamically borderline. I want to take her to theatre for laparoscopy. She has free fluid on scan so methotrexate is not safe.'\n\nBefore she goes to theatre, what else do you need to address?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "check-rh-and-anti-d",
+          "text": "Confirm Rh status and administer anti-D immunoglobulin (she is Rh negative)",
+          "nextNodeId": "anti-d-given-node",
+          "timeCost": 8,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "anti-d-given",
+              "points": 50,
+              "reason": "Anti-D immunoglobulin administered to Rh-negative patient after pregnancy loss — prevents Rh sensitisation in future pregnancies",
+              "category": "critical-action"
+            },
+            {
+              "type": "result_test",
+              "testId": "rh-blood-type"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "anti-d-given"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "anti-d-given"
+            }
+          }
+        },
+        {
+          "id": "handover-to-obs",
+          "text": "Complete handover to the OB team — the patient is in good hands now",
+          "nextNodeId": "handover-without-anti-d",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "missed-anti-d",
+              "points": -50,
+              "reason": "Anti-D immunoglobulin was not given before handover — the ED physician shares responsibility for this in an Rh-negative patient with bleeding in pregnancy",
+              "category": "penalty"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "anti-d-given"
+            }
+          }
+        }
+      ]
+    },
+    "anti-d-given-node": {
+      "id": "anti-d-given-node",
+      "type": "decision",
+      "text": "Anti-D immunoglobulin (250 IU) has been administered IM.\n\nYou complete a thorough handover to the obstetrics registrar. Priya is consented for emergency laparoscopy.\n\nAnything else before she goes to theatre?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "complete-handover",
+          "text": "Handover is complete. Accompany patient to theatre reception.",
+          "nextNodeId": "outcome-excellent",
+          "timeCost": 5,
+          "effects": []
+        }
+      ]
+    },
+    "handover-without-anti-d": {
+      "id": "handover-without-anti-d",
+      "type": "outcome",
+      "outcomeId": "outcome-good-missed-anti-d",
+      "text": "Priya is taken to theatre for emergency laparoscopy. A ruptured right ectopic pregnancy is found and a right salpingectomy is performed.\n\nPost-operatively, the obstetrics team notes that anti-D immunoglobulin was not given in the ED. They administer it post-operatively.\n\nPriya recovers well and is discharged on day 3.\n\nThe outcome was good, but anti-D was a missed step. In Rh-negative women, sensitisation from an unrecognised pregnancy can cause haemolytic disease of the newborn in a future pregnancy — a preventable complication with a single IM injection.",
+      "effects": []
+    },
+    "outcome-excellent": {
+      "id": "outcome-excellent",
+      "type": "outcome",
+      "outcomeId": "outcome-excellent",
+      "text": "Priya Nair undergoes emergency laparoscopy.\n\nIntra-operative findings: Right fallopian tube ectopic pregnancy with a small amount of haemoperitoneum (approximately 150 mL). The tube has not fully ruptured.\n\nA right salpingotomy is performed, and the ectopic pregnancy is removed. Her left tube is intact and healthy.\n\nShe returns to the ward post-operatively in a stable condition, with good pain control and appropriate monitoring. She is discharged on day 2.\n\nPriya is counselled about her future fertility, with explanation that her left tube remains intact. She is given a follow-up plan for serial β-hCG levels until they reach zero, to confirm complete resolution.\n\nYour systematic approach — early pregnancy testing, urgent TVUS, serum β-hCG, Rh prophylaxis, and timely OB consultation — led to a near-optimal outcome. Excellent work.",
+      "effects": []
+    }
+  }
+}

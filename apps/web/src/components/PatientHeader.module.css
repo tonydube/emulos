@@ -1,0 +1,82 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-accent);
+  color: #ffffff;
+  gap: var(--sp-4);
+  flex-shrink: 0;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  font-family: var(--font-mono);
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex-shrink: 0;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+.scoreChip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--r-full, 999px);
+  padding: 2px var(--sp-2);
+}
+
+.scoreNeg {
+  background: rgba(220, 38, 38, 0.35);
+}
+
+.scoreIcon {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.scoreValue {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.timerIcon {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.timerValue {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}

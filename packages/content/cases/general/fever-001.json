@@ -1,0 +1,1661 @@
+{
+  "id": "fever-001",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Not Just a Cold",
+    "specialty": "general",
+    "difficulty": "beginner",
+    "estimatedMinutes": 20,
+    "tags": [
+      "pneumonia",
+      "fever",
+      "infection",
+      "antibiotics",
+      "chest X-ray",
+      "sepsis"
+    ],
+    "author": "emulos-content-team",
+    "expansionPack": null,
+    "requiredEngineVersion": ">=1.0.0"
+  },
+  "patient": {
+    "demographics": {
+      "name": "Daniel Okafor",
+      "age": 34,
+      "sex": "male",
+      "weight": 78,
+      "occupation": "Secondary school teacher"
+    },
+    "initialVitals": {
+      "heartRate": 104,
+      "bloodPressure": {
+        "systolic": 118,
+        "diastolic": 76
+      },
+      "respiratoryRate": 22,
+      "temperature": 38.9,
+      "oxygenSaturation": 94,
+      "consciousness": "alert",
+      "painScore": 4
+    },
+    "conditions": {
+      "active": [],
+      "hidden": [
+        {
+          "conditionId": "community-acquired-pneumonia",
+          "severity": "moderate"
+        }
+      ]
+    },
+    "riskFactors": ["active-smoker", "asthma-mild-intermittent"]
+  },
+  "scoring": {
+    "maxScore": 1000,
+    "passingScore": 600,
+    "gradeThresholds": {
+      "S": 950,
+      "A": 850,
+      "B": 700,
+      "C": 600
+    },
+    "timeBonuses": [
+      {
+        "gameTimeThreshold": 40,
+        "bonus": 150,
+        "label": "Antibiotics within 40 minutes of triage — Exceptional"
+      },
+      {
+        "gameTimeThreshold": 60,
+        "bonus": 75,
+        "label": "Antibiotics within 60 minutes — within local CAP guideline target"
+      }
+    ],
+    "criticalActions": [
+      {
+        "actionId": "cxr-ordered",
+        "points": 150,
+        "isMandatory": true,
+        "label": "Chest X-ray obtained"
+      },
+      {
+        "actionId": "cxr-interpreted-correctly",
+        "points": 75,
+        "isMandatory": true,
+        "label": "CXR correctly interpreted as consolidation / pneumonia"
+      },
+      {
+        "actionId": "oxygen-given",
+        "points": 50,
+        "isMandatory": true,
+        "label": "Supplemental oxygen applied for SpO₂ < 95%"
+      },
+      {
+        "actionId": "bloods-drawn",
+        "points": 75,
+        "isMandatory": true,
+        "label": "Blood tests drawn (CBC, CMP, blood cultures)"
+      },
+      {
+        "actionId": "blood-cultures-before-abx",
+        "points": 100,
+        "isMandatory": true,
+        "label": "Blood cultures collected before antibiotics administered"
+      },
+      {
+        "actionId": "severity-scored",
+        "points": 75,
+        "isMandatory": false,
+        "label": "CAP severity assessed (CURB-65 or clinical equivalent)"
+      },
+      {
+        "actionId": "antibiotics-given",
+        "points": 300,
+        "isMandatory": true,
+        "label": "Appropriate antibiotics administered"
+      },
+      {
+        "actionId": "iv-fluids-given",
+        "points": 50,
+        "isMandatory": false,
+        "label": "IV fluids given for tachycardia and dehydration"
+      },
+      {
+        "actionId": "admission-decision",
+        "points": 75,
+        "isMandatory": true,
+        "label": "Correct disposition decision (admit for IV antibiotics)"
+      }
+    ],
+    "modifiers": [
+      {
+        "id": "antibiotics-without-cultures",
+        "description": "Antibiotics administered before blood cultures were drawn — cultures rendered non-diagnostic",
+        "type": "flat-delta",
+        "value": -150
+      },
+      {
+        "id": "discharged-inappropriately",
+        "description": "Patient discharged with moderate CAP and SpO₂ 94% without adequate treatment",
+        "type": "multiplier",
+        "value": 0.4
+      },
+      {
+        "id": "sepsis-developed",
+        "description": "Sepsis developed due to delayed recognition or treatment",
+        "type": "flat-delta",
+        "value": -200
+      }
+    ],
+    "irrelevantActionPenalty": -30,
+    "irrelevantActionRemarks": [
+      "⚠️ {item} — not clinically indicated in this patient's presentation.",
+      "👨‍⚕️ Your attending glances up from the notes. \"{item}?\" A long pause. \"...Why?\" They go back to writing.",
+      "👨‍⚕️ \"I've been a consultant for 22 years,\" your attending says quietly, not looking up. \"{item}.\" A pause. \"Just... no.\"",
+      "👨‍⚕️ Your attending stops mid-sip of coffee. Stares at the order. Stares at you. Stares back at the order. Says nothing. Walks away.",
+      "👨‍⚕️ \"Okay, let me ask you something.\" Your attending turns around slowly. \"What — and I mean this in the nicest possible way — are you doing?\"",
+      "👨‍⚕️ Your attending looks at the {item} order and then at the patient. \"This is a respiratory case.\" They tap the chart. \"Re. Spi. Ra. To. Ry.\"",
+      "👨‍⚕️ Your attending squints. \"{item}. For a 34-year-old with pneumonia.\" They nod slowly. \"Fascinating choice. Expensive. Wrong, but fascinating.\"",
+      "👨‍⚕️ The ward nurse looks at the {item} order and then at you with a raised eyebrow. Your attending appears from around the corner. \"Yeah, no. Cancel that.\""
+    ],
+    "irrelevantActionRemarksByItem": {
+      "chest-tube": [
+        "👨‍⚕️ Your attending looks at the Chest Tube Thoracostomy order and then at the chest X-ray. \"This is pneumonia.\" They tap the report. \"Con. So. Li. Da. Tion. Not a pneumothorax. Not an effusion.\""
+      ]
+    }
+  },
+  "nodes": {
+    "start": {
+      "id": "start",
+      "type": "presentation",
+      "hint": "Look at the vitals — SpO₂ is 94%. That's low! In medicine, a patient struggling to breathe gets oxygen first, history second. Tap the Meds tab (💊) and give supplemental oxygen as your very first step.",
+      "conditionalHints": [
+        {
+          "condition": {
+            "op": "or",
+            "conditions": [
+              { "op": "has_knowledge", "knowledgeId": "oxygen-applied" },
+              { "op": "has_knowledge", "knowledgeId": "med-oxygen-given" }
+            ]
+          },
+          "hint": "Good — oxygen is on. The next step is already on screen: choose 'Oxygen is running — now take a focused history' from the options below. Work through the respiratory symptoms, systemic history, and PMHx sections, then proceed to investigations. A chest X-ray and blood cultures before antibiotics are your two most critical next steps."
+        }
+      ],
+      "text": "CASE BRIEF\nDaniel Okafor, 34M — Secondary school teacher\n\n\nTRIAGE VITALS\nHR 104 | BP 118/76 | RR 22 | Temp 38.9°C | SpO₂ 94% | Pain 4/10\n\n\nHISTORY\nPresenting complaint: Fever and worsening cough × 3 days. 'I thought it was just a cold, but I'm not getting better.'\n\nRespiratory: Productive cough — initially dry, now yellow-green sputum. Sharp right-sided chest pain worse with breathing and coughing (pleuritic). Progressive dyspnoea — winded walking to the bathroom. No haemoptysis. No wheeze.\n\nSystemic: Fever onset 72 h ago. One episode of rigors night 1. Sweats, myalgia, fatigue — off work yesterday. No recent travel. No known sick contacts. Poor oral intake × 2 days.\n\nUrinary: No dysuria, frequency, haematuria, or loin pain.\n\nPMHx / Background:\n• Mild intermittent asthma — last used salbutamol 3 months ago\n• NKDA | Medications: salbutamol PRN\n• Smoker — 10 cigarettes/day × 12 years (~6 pack-years)\n• Lives alone. No flu vaccination this year.\n\n─────────────────────────────────────────────\nEXAMINATION\nGeneral: Alert, flushed, mildly distressed; splinting on the right.\nHands/neck: No clubbing, cyanosis, or lymphadenopathy.\n\nChest:\n• Reduced expansion right side\n• Percussion: dull right lower zone\n• Auscultation: bronchial breath sounds + increased vocal resonance + fine inspiratory crackles at right base; reduced air entry right lower lobe\n• No wheeze\n\nAbdomen: Soft, non-tender. No rash, no oedema.\n\n─────────────────────────────────────────────\nCLINICAL IMPRESSION\nRight lower zone signs consistent with lobar consolidation. Combined with pleuritic chest pain, purulent sputum, rigors, and fever × 3 days in a smoker — community-acquired pneumonia is the leading diagnosis.\n\nSpO₂ 94% requires immediate supplemental oxygen. Confirm with CXR, draw bloods and blood cultures before antibiotics, assess severity with CURB-65, administer antibiotics early, and decide on disposition.",
+      "effects": [],
+      "choices": [
+        {
+          "id": "start-oxygen-then-hx",
+          "text": "Apply oxygen immediately (SpO₂ 94%), then take a focused history",
+          "nextNodeId": "start-oxygen-result",
+          "timeCost": 2,
+          "effects": [
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "oxygen-applied"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "med-oxygen-given"
+            },
+            {
+              "type": "dispense_medication",
+              "medicationId": "oxygen"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "med-oxygen-given"
+            }
+          }
+        },
+        {
+          "id": "start-oxygen-applied-proceed",
+          "text": "Oxygen is running — now take a focused history",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": {
+            "op": "or",
+            "conditions": [
+              { "op": "has_knowledge", "knowledgeId": "oxygen-applied" },
+              { "op": "has_knowledge", "knowledgeId": "med-oxygen-given" }
+            ]
+          }
+        },
+        {
+          "id": "start-history-only",
+          "text": "Take a focused history first before doing anything else",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "oxygen-delayed",
+              "points": -25,
+              "reason": "A patient with SpO₂ 94% and RR 22 should receive supplemental oxygen before you start the history",
+              "category": "penalty"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "or",
+              "conditions": [
+                { "op": "has_knowledge", "knowledgeId": "oxygen-applied" },
+                { "op": "has_knowledge", "knowledgeId": "med-oxygen-given" }
+              ]
+            }
+          }
+        },
+        {
+          "id": "start-order-cxr-immediately",
+          "text": "Order a chest X-ray immediately — the clinical picture suggests a pulmonary cause",
+          "nextNodeId": "history-hub",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "order_test",
+              "testId": "chest-xray"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "cxr-ordered",
+              "points": 150,
+              "reason": "Chest X-ray ordered on first presentation — the most important initial test in undifferentiated fever + respiratory symptoms",
+              "category": "critical-action"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "test_ordered",
+              "testId": "chest-xray"
+            }
+          }
+        },
+        {
+          "id": "start-bloods-only",
+          "text": "Draw bloods and request an FBC and CRP immediately",
+          "nextNodeId": "history-hub",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "bloods-only-no-o2-cxr",
+              "points": -30,
+              "reason": "Bloods are appropriate but oxygen (SpO₂ 94%) and a CXR should take priority in a patient with fever and respiratory compromise",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "start-oxygen-result": {
+      "id": "start-oxygen-result",
+      "type": "result",
+      "text": "You apply supplemental oxygen via non-rebreather mask at 15 L/min.\n\nDaniel's breathing visibly relaxes as the mask seats. Within moments his SpO₂ begins to climb.\n\n• ✓ Correct first step — oxygen before history in a hypoxic patient\n• SpO₂ improving from 94% — recheck after stabilisation",
+      "effects": [
+        {
+          "type": "add_score_event",
+          "actionId": "oxygen-given",
+          "points": 50,
+          "reason": "Supplemental oxygen applied promptly for SpO₂ 94% — correct first step",
+          "category": "critical-action"
+        },
+        {
+          "type": "adjust_vital",
+          "vital": "oxygenSaturation",
+          "delta": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "oxygen-result-to-history",
+          "text": "Now take a focused history",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "history-hub": {
+      "id": "history-hub",
+      "type": "history",
+      "text": "Daniel is cooperative. He has been sick for 3 days and is clearly not well.\n\nYou need a focused history. What do you want to explore?",
+      "hint": "Cover the key areas: respiratory symptoms (the main complaint), systemic illness (fever duration, rigors), urinary (to exclude UTI as a cause), and past medical history. Once you've gathered enough, move to investigations.",
+      "effects": [],
+      "choices": [
+        {
+          "id": "ask-respiratory",
+          "text": "Respiratory symptoms — cough, sputum, pleuritic pain, dyspnoea",
+          "nextNodeId": "history-respiratory",
+          "timeCost": 4,
+          "effects": [],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "resp-hx-gathered"
+            }
+          }
+        },
+        {
+          "id": "ask-systemic",
+          "text": "Systemic illness — fever pattern, rigors, sweats, myalgia, recent travel or contacts",
+          "nextNodeId": "history-systemic",
+          "timeCost": 4,
+          "effects": [],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "systemic-hx-gathered"
+            }
+          }
+        },
+        {
+          "id": "ask-urinary",
+          "text": "Urinary symptoms — dysuria, frequency, loin pain (to screen for UTI/pyelonephritis)",
+          "nextNodeId": "history-urinary",
+          "timeCost": 3,
+          "effects": [],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "urinary-hx-gathered"
+            }
+          }
+        },
+        {
+          "id": "ask-pmhx",
+          "text": "Past medical history, medications, allergies, smoking",
+          "nextNodeId": "history-pmhx",
+          "timeCost": 3,
+          "effects": [],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "pmhx-gathered"
+            }
+          }
+        },
+        {
+          "id": "history-to-workup",
+          "text": "I have enough history — proceed to investigations",
+          "nextNodeId": "investigation-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "history-respiratory": {
+      "id": "history-respiratory",
+      "type": "history",
+      "text": "Daniel's respiratory history:\n\n• Productive cough for 3 days — initially dry, now producing yellow-green sputum\n• Right-sided sharp chest pain that worsens with deep breathing and coughing (pleuritic)\n• Progressively worsening breathlessness — he's been winded walking to the bathroom\n• No haemoptysis\n• No wheeze (his asthma has been well-controlled for years)\n\nThis history is strongly suggestive of a lower respiratory tract infection — the pleuritic component and productive purulent sputum raise concern for pneumonia over viral bronchitis.",
+      "effects": [
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "resp-hx-gathered"
+        },
+        {
+          "type": "add_history_item",
+          "itemId": "pleuritic-chest-pain"
+        },
+        {
+          "type": "add_history_item",
+          "itemId": "purulent-sputum"
+        }
+      ],
+      "choices": [
+        {
+          "id": "resp-to-hub",
+          "text": "Continue history",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "history-systemic": {
+      "id": "history-systemic",
+      "type": "history",
+      "text": "Systemic history:\n\n• Fever started 72 hours ago — initially 37.8°C, now 38.9°C at triage\n• One episode of rigors on night 1\n• Moderate sweats, particularly at night\n• Significant myalgia and fatigue — he could not go to work yesterday\n• No recent travel (never left the country)\n• No sick contacts that he is aware of\n• Loss of appetite, very poor oral intake over 2 days\n\nNo rash, no neck stiffness, no headache — making meningitis less likely. The fever duration and rigors are more characteristic of bacterial than purely viral illness.",
+      "effects": [
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "systemic-hx-gathered"
+        },
+        {
+          "type": "add_history_item",
+          "itemId": "fever-3-days-rigors"
+        }
+      ],
+      "choices": [
+        {
+          "id": "systemic-to-hub",
+          "text": "Continue history",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "history-urinary": {
+      "id": "history-urinary",
+      "type": "history",
+      "text": "Urinary history:\n\n• No dysuria\n• No frequency or urgency\n• No haematuria\n• No loin or flank pain\n• Urine looks normal coloured (though slightly dark — he admits he has been drinking less)\n\nThis makes a urinary source (UTI, pyelonephritis) significantly less likely. The absence of urinary symptoms in a male with fever and respiratory symptoms should shift your differential firmly toward a respiratory cause.",
+      "effects": [
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "urinary-hx-gathered"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "uti-unlikely"
+        }
+      ],
+      "choices": [
+        {
+          "id": "urinary-to-hub",
+          "text": "Continue history",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "history-pmhx": {
+      "id": "history-pmhx",
+      "type": "history",
+      "text": "Past medical and social history:\n\n• Mild intermittent asthma — last used salbutamol inhaler 3 months ago, well-controlled\n• No other significant medical history\n• Medications: salbutamol PRN (not taken recently)\n• NKDA\n• Smoker — 10 cigarettes/day for 12 years (approximately 6 pack-years)\n• No alcohol or recreational drug use\n• Lives alone in a flat; has not had flu vaccination this year\n\nSmoking is a significant risk factor for pneumococcal pneumonia. His asthma, while mild, means respiratory compromise from pneumonia could escalate quickly.",
+      "effects": [
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "pmhx-gathered"
+        },
+        {
+          "type": "add_history_item",
+          "itemId": "smoker-asthma-background"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pmhx-to-hub",
+          "text": "Continue history",
+          "nextNodeId": "history-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "exam-node": {
+      "id": "exam-node",
+      "type": "examination",
+      "text": "Examination findings:\n\nGeneral: Alert but flushed, mildly distressed, splinting respirations on the right\nHands: No clubbing, no peripheral cyanosis\nNeck: No cervical lymphadenopathy, no meningism\n\nChest:\n• Inspection: Reduced expansion on the right\n• Percussion: Dull in the right lower zone\n• Auscultation: Bronchial breath sounds and increased vocal resonance in the right lower zone; fine inspiratory crackles at the right base; reduced air entry right lower lobe\n• No wheeze\n\nAbdomen: Soft, non-tender\nNo skin rash; no peripheral oedema\n\nCLINICAL IMPRESSION: Right lower lobe consolidation — this is a classic examination for pneumonia. You need imaging to confirm.",
+      "effects": [
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "exam-done"
+        },
+        {
+          "type": "add_examination_finding",
+          "findingId": "right-lower-lobe-consolidation"
+        }
+      ],
+      "choices": [
+        {
+          "id": "exam-to-investigations",
+          "text": "Proceed to investigations",
+          "nextNodeId": "investigation-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "investigation-hub": {
+      "id": "investigation-hub",
+      "type": "decision",
+      "text": "You have enough clinical information to direct your investigation.\n\nCurrent working differential:\n1. Community-acquired pneumonia (most likely)\n2. Viral LRTI / bronchitis (possible but less likely given purulent sputum, rigors, exam)\n3. Urinary source (very unlikely — no urinary symptoms)\n\nWhat investigations do you want to order?",
+      "hint": "For suspected pneumonia, three investigations are critical: a Chest X-ray (to visualise the lungs), blood tests including CBC, CRP and blood cultures (to confirm infection and identify the organism), and blood cultures MUST be drawn before any antibiotics are given or they become useless. Order the CXR and bloods first.",
+      "effects": [],
+      "choices": [
+        {
+          "id": "order-cxr",
+          "text": "Order a chest X-ray (PA erect)",
+          "nextNodeId": "cxr-result",
+          "timeCost": 30,
+          "effects": [
+            {
+              "type": "order_test",
+              "testId": "chest-xray"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "cxr-ordered",
+              "points": 150,
+              "reason": "Chest X-ray ordered — essential investigation in fever with respiratory symptoms",
+              "category": "critical-action"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "test_ordered",
+              "testId": "chest-xray"
+            }
+          }
+        },
+        {
+          "id": "order-bloods-package",
+          "text": "Draw bloods: CBC, BMP, CRP, blood cultures ×2, procalcitonin, lactate",
+          "nextNodeId": "bloods-result",
+          "timeCost": 15,
+          "effects": [
+            { "type": "order_test", "testId": "cbc" },
+            { "type": "order_test", "testId": "bmp" },
+            { "type": "order_test", "testId": "crp" },
+            { "type": "order_test", "testId": "blood-cultures" },
+            { "type": "order_test", "testId": "procalcitonin" },
+            { "type": "order_test", "testId": "lactate" },
+            {
+              "type": "add_score_event",
+              "actionId": "bloods-drawn",
+              "points": 75,
+              "reason": "Comprehensive bloods drawn including blood cultures — essential workup for fever with possible bacterial infection",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "blood-cultures-before-abx",
+              "points": 100,
+              "reason": "Blood cultures collected before antibiotics — correct practice that preserves microbiological data",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "blood-cultures-drawn"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "blood-cultures-drawn"
+            }
+          }
+        },
+        {
+          "id": "order-urinalysis",
+          "text": "Order a urinalysis (to exclude urinary source)",
+          "nextNodeId": "urinalysis-result",
+          "timeCost": 3,
+          "effects": [
+            {
+              "type": "order_test",
+              "testId": "urinalysis"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "urinalysis-low-yield",
+              "points": -20,
+              "reason": "Urinalysis has very low yield in a male with no urinary symptoms and a clear respiratory history — this delays the higher-priority workup",
+              "category": "penalty"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "test_ordered",
+              "testId": "urinalysis"
+            }
+          }
+        },
+        {
+          "id": "order-viral-panel",
+          "text": "Order a respiratory viral panel (influenza, COVID-19)",
+          "nextNodeId": "viral-panel-result",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "order_test",
+              "testId": "respiratory-viral-panel"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "viral-panel-ordered",
+              "points": 25,
+              "reason": "Viral panel is reasonable to help guide antibiotic stewardship — but should not delay CXR or bloods",
+              "category": "optional-bonus"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "test_ordered",
+              "testId": "respiratory-viral-panel"
+            }
+          }
+        },
+        {
+          "id": "go-to-treatment-early",
+          "text": "I have enough information — proceed to treatment decisions",
+          "nextNodeId": "treatment-decision",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "urinalysis-result": {
+      "id": "urinalysis-result",
+      "type": "result",
+      "text": "URINALYSIS RESULT\n─────────────────────────────\nColour: Amber (concentrated)\nLeukocyte esterase: NEGATIVE\nNitrites: NEGATIVE\nWBC: 0–2 per high-power field (normal)\nNo casts, no blood, no protein of significance\n\nThis is a NORMAL urinalysis. There is no evidence of urinary tract infection.\n\nAs expected from the history, the urinary source has been excluded. The fever and systemic illness must be attributed elsewhere — your clinical suspicion should remain firmly on the respiratory tract.",
+      "effects": [
+        {
+          "type": "result_test",
+          "testId": "urinalysis"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "uti-excluded-on-ua"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ua-back-to-investigations",
+          "text": "Return to investigations",
+          "nextNodeId": "investigation-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "viral-panel-result": {
+      "id": "viral-panel-result",
+      "type": "result",
+      "text": "RESPIRATORY VIRAL PANEL (Multiplex PCR)\n─────────────────────────────────────────\nInfluenza A: NEGATIVE\nInfluenza B: NEGATIVE\nRSV: NEGATIVE\nSARS-CoV-2: NEGATIVE\nRhinovirus/enterovirus: NEGATIVE\n\nNo common respiratory viruses detected.\n\nThis result further supports a bacterial aetiology. With purulent sputum, pleuritic chest pain, rigors, and now a negative viral panel, community-acquired pneumonia should be your leading diagnosis. A chest X-ray remains essential to confirm and characterise the disease.",
+      "effects": [
+        {
+          "type": "result_test",
+          "testId": "respiratory-viral-panel"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "viral-causes-excluded"
+        }
+      ],
+      "choices": [
+        {
+          "id": "viral-back-to-investigations",
+          "text": "Return to investigations",
+          "nextNodeId": "investigation-hub",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "bloods-result": {
+      "id": "bloods-result",
+      "type": "result",
+      "text": "15 minutes later — Laboratory\n\nBLOOD RESULTS\n─────────────────────────────────────────────────────────────────\nCBC:\n  WBC: 14.8 ×10⁹/L ↑ (ref 4–11) — Neutrophilia: 12.1 ×10⁹/L ↑\n  Haemoglobin: 143 g/L (normal)\n  Platelets: 198 ×10⁹/L (normal)\n\nBMP:\n  Na 136 mEq/L | K 3.9 mEq/L | Cr 104 μmol/L (mild ↑, likely pre-renal)\n  Glucose 6.1 mmol/L\n\nCRP: 142 mg/L ↑↑ (ref <5) — significantly elevated, bacterial infection likely\nProcalcitonin: 2.8 ng/mL ↑ — supports bacterial source, consider sepsis workup\nLactate: 1.9 mmol/L (normal < 2.0) — No active tissue hypoperfusion at this time\n\nBlood cultures: ×2 sets collected. Preliminary pending (final result 48–72h).\n\n─────────────────────────────────────────────────────────────────\nINTERPRETATION:\nSignificant leukocytosis with neutrophilia and markedly elevated CRP strongly support a bacterial infection. PCT 2.8 ng/mL indicates a significant bacterial systemic response — this is NOT a simple viral illness.\n\nCreatinine mildly elevated — likely dehydration (poor PO intake). Monitor closely.\nLactate is reassuring — no septic shock at this time — but this must be rechecked if he deteriorates.",
+      "effects": [
+        {
+          "type": "result_test",
+          "testId": "cbc"
+        },
+        {
+          "type": "result_test",
+          "testId": "bmp"
+        },
+        {
+          "type": "result_test",
+          "testId": "crp"
+        },
+        {
+          "type": "result_test",
+          "testId": "procalcitonin"
+        },
+        {
+          "type": "result_test",
+          "testId": "lactate"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "bloods-resulted"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "bacterial-markers-high"
+        }
+      ],
+      "choices": [
+        {
+          "id": "bloods-to-cxr",
+          "text": "Order a chest X-ray now (if not already done)",
+          "nextNodeId": "cxr-result",
+          "timeCost": 30,
+          "effects": [
+            {
+              "type": "order_test",
+              "testId": "chest-xray"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "cxr-ordered",
+              "points": 150,
+              "reason": "Chest X-ray ordered — confirms the location and extent of suspected pneumonia",
+              "category": "critical-action"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "test_ordered",
+              "testId": "chest-xray"
+            }
+          }
+        },
+        {
+          "id": "bloods-to-treatment",
+          "text": "I have enough — proceed to treatment",
+          "nextNodeId": "treatment-decision",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "cxr-result": {
+      "id": "cxr-result",
+      "type": "result",
+      "text": "30 minutes later — Radiology\n\nCHEST X-RAY — PA ERECT\n─────────────────────────────────────────────────\nLungs: RIGHT LOWER LOBE CONSOLIDATION — dense, homogeneous opacity in the right lower zone with air bronchograms visible. No pneumothorax. No pleural effusion (small effusion cannot be excluded on PA).\nLeft lung: clear\nHeart size: Normal\nMediastinum: Normal\nNo bony abnormality\n\n─────────────────────────────────────────────────\nREPORT: Right lower lobe consolidation — consistent with lobar pneumonia.\nClinical correlation recommended.\n\nThis confirms your clinical diagnosis. Combined with:\n• Fever, rigors, purulent sputum, pleuritic pain\n• Examination: dullness, bronchial breathing, crackles in right lower zone\n• CXR: right lower lobe consolidation\n\nDiagnosis: Community-Acquired Pneumonia (CAP) — right lower lobe\n\nYour next step is to assess severity and determine appropriate treatment and disposition.",
+      "effects": [
+        {
+          "type": "result_test",
+          "testId": "chest-xray"
+        },
+        {
+          "type": "reveal_condition",
+          "conditionId": "community-acquired-pneumonia"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "cxr-consolidation-confirmed"
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "cxr-interpreted-correctly",
+          "points": 75,
+          "reason": "CXR correctly identified right lower lobe consolidation — confirms CAP diagnosis",
+          "category": "critical-action"
+        }
+      ],
+      "choices": [
+        {
+          "id": "cxr-to-severity",
+          "text": "Assess severity using CURB-65 scoring",
+          "nextNodeId": "severity-assessment",
+          "timeCost": 3,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "severity-scored",
+              "points": 75,
+              "reason": "CURB-65 severity assessment performed — guides admission vs discharge decision and antibiotic route",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "severity-assessed"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "cxr-to-treatment-direct",
+          "text": "I have enough — start treatment now",
+          "nextNodeId": "treatment-decision",
+          "timeCost": 0,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "skipped-formal-severity",
+              "points": -15,
+              "reason": "Formal severity scoring (CURB-65) is recommended and helps guide antibiotic route and disposition — skipping it is a minor omission",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "severity-assessment": {
+      "id": "severity-assessment",
+      "type": "decision",
+      "text": "CURB-65 SEVERITY ASSESSMENT\n─────────────────────────────────────────────────\nC — Confusion (new): No → 0\nU — Urea >7 mmol/L: Borderline (creatinine mildly elevated, urea not checked) → 0\nR — Respiratory rate ≥30/min: No (RR 22) → 0\nB — BP systolic <90 or diastolic <60: No → 0\n6 — Age ≥65: No → 0\n\nCURB-65 score: 0\n\nScore 0–1: Mild CAP — consider home treatment\nScore 2: Moderate CAP — consider admission\nScore ≥3: Severe CAP — hospital admission, ICU consideration\n\n─────────────────────────────────────────────────\nHowever — CURB-65 alone does not tell the full story:\n• SpO₂ 94% on air — clinically significant hypoxaemia\n• PCT 2.8, WBC 14.8, CRP 142 — significant systemic response\n• Moderate dehydration\n• Lives alone — poor social support if deteriorates\n• Pre-existing asthma\n\nClinical judgment here is essential. A CURB-65 of 0 with SpO₂ 94% and these inflammatory markers warrants admission for IV antibiotics and monitoring — the score alone underestimates severity in this case.",
+      "effects": [],
+      "choices": [
+        {
+          "id": "severity-to-treatment",
+          "text": "Proceed to treatment — decision is admission for IV antibiotics",
+          "nextNodeId": "treatment-decision",
+          "timeCost": 0,
+          "effects": [],
+          "condition": null
+        }
+      ]
+    },
+    "treatment-decision": {
+      "id": "treatment-decision",
+      "type": "decision",
+      "text": "Daniel is sitting in the acute bay. SpO₂ 95% on 2L O₂ via nasal prongs. He is comfortable enough to answer questions. RR 22.\n\nYou have confirmed:\n• Right lower lobe pneumonia on CXR\n• Significant inflammatory response (WBC 14.8, CRP 142, PCT 2.8)\n• SpO₂ 94% on air → 95% on supplemental oxygen\n• Mild renal impairment likely from dehydration\n\nWhat is your treatment plan?",
+      "hint": "His low SpO₂ and abnormal inflammatory markers mean he cannot be safely discharged — CURB-65 = 0 does not override clinical judgement. He needs hospital admission, IV antibiotics covering both typical and atypical bacteria (dual therapy), and IV fluids for dehydration. Ensure blood cultures were drawn BEFORE starting antibiotics.",
+      "effects": [],
+      "choices": [
+        {
+          "id": "correct-treatment",
+          "text": "IV amoxicillin-clavulanate + oral doxycycline, IV fluids, admit to medical ward",
+          "nextNodeId": "treatment-given",
+          "timeCost": 10,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "antibiotics-given",
+              "points": 300,
+              "reason": "Correct dual-agent CAP regimen: beta-lactam + atypical cover (doxycycline) per IDSA/ATS guidelines. IV route appropriate for moderate severity + hypoxaemia.",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "iv-fluids-given",
+              "points": 50,
+              "reason": "IV fluids appropriate for dehydration and mild pre-renal creatinine elevation",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "admission-decision",
+              "points": 75,
+              "reason": "Admission to medical ward — appropriate for moderate CAP with hypoxaemia",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "antibiotics-given"
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "heartRate",
+              "delta": -8
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "oxygenSaturation",
+              "delta": 2
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "painScore",
+              "delta": -1
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "oral-abx-and-discharge",
+          "text": "Oral amoxicillin and discharge with GP follow-up (CURB-65 is 0 after all)",
+          "nextNodeId": "inappropriate-discharge",
+          "timeCost": 5,
+          "effects": [],
+          "condition": null
+        },
+        {
+          "id": "antibiotics-without-cultures",
+          "text": "Give IV amoxicillin-clavulanate immediately — cultures can wait",
+          "nextNodeId": "abx-without-cultures-path",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "apply_score_modifier",
+              "modifierId": "antibiotics-without-cultures"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "antibiotics-given",
+              "points": 300,
+              "reason": "Antibiotics administered — but blood cultures were not drawn first, which reduces the yield of microbiological data",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "antibiotics-given"
+            }
+          ],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "blood-cultures-drawn"
+            }
+          }
+        },
+        {
+          "id": "watchful-waiting",
+          "text": "Hold antibiotics and await culture/viral results before committing to a treatment",
+          "nextNodeId": "delayed-treatment-path",
+          "timeCost": 60,
+          "effects": [
+            {
+              "type": "adjust_vital",
+              "vital": "heartRate",
+              "delta": 14
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "bloodPressure.systolic",
+              "delta": -12
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "oxygenSaturation",
+              "delta": -3
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "temperature",
+              "delta": 0.4
+            },
+            {
+              "type": "apply_score_modifier",
+              "modifierId": "sepsis-developed"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "treatment-given": {
+      "id": "treatment-given",
+      "type": "decision",
+      "text": "Treatment initiated:\n• IV amoxicillin-clavulanate 1.2g q8h commenced\n• Doxycycline 100mg BD PO (atypical cover: Mycoplasma, Legionella, Chlamydophila)\n• IV normal saline 1L over 4 hours\n• Supplemental oxygen titrated to maintain SpO₂ ≥94%\n• Analgesia: paracetamol 1g q6h for pleuritic pain and fever\n\nDaniel is being prepared for admission to the respiratory medicine ward.\n\nOne final question before handover — is there anything else you need to address?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "complete-handover",
+          "text": "Complete a clear handover to the ward team and document the management plan",
+          "nextNodeId": "outcome-excellent",
+          "timeCost": 5,
+          "effects": [],
+          "condition": null
+        },
+        {
+          "id": "order-sputum-before-handover",
+          "text": "Send a sputum sample for culture and gram stain before handover (good practice)",
+          "nextNodeId": "outcome-excellent-with-sputum",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "sputum-culture-sent",
+              "points": 30,
+              "reason": "Sputum culture sent before handover — good antibiotic stewardship to enable de-escalation if culture returns with sensitivities",
+              "category": "optional-bonus"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "ward-deterioration": {
+      "id": "ward-deterioration",
+      "type": "event",
+      "text": "30 minutes later — Ward Nurse Alert\n\nThe ward nurse pages you urgently. Daniel's observations:\n\nHR 118 | BP 98/60 | RR 26 | SpO₂ 89% on 2L O₂ | Temp 39.6°C\n\nHe is increasingly confused and cannot tell you today's date. He now meets Sepsis-3 criteria — new organ dysfunction has developed since admission.\n\nThe ward team have no management plan to act on. There are no standing antibiotic orders, no fluid plan, no escalation criteria documented.",
+      "effects": [
+        { "type": "add_knowledge", "knowledgeId": "sepsis-developed" },
+        {
+          "type": "add_score_event",
+          "actionId": "admitted-without-treatment",
+          "points": -200,
+          "reason": "Patient admitted to ward without antibiotics, diagnosis, or management plan — deteriorated to sepsis",
+          "category": "penalty"
+        },
+        { "type": "adjust_vital", "vital": "heartRate", "delta": 14 },
+        {
+          "type": "adjust_vital",
+          "vital": "bloodPressure.systolic",
+          "delta": -18
+        },
+        { "type": "adjust_vital", "vital": "oxygenSaturation", "delta": -5 },
+        { "type": "adjust_vital", "vital": "temperature", "delta": 0.7 }
+      ],
+      "choices": [
+        {
+          "id": "ward-treated-already",
+          "text": "Continue — antibiotics are already running",
+          "nextNodeId": "treatment-given",
+          "timeCost": 0,
+          "effects": [],
+          "condition": {
+            "op": "has_knowledge",
+            "knowledgeId": "antibiotics-given"
+          }
+        },
+        {
+          "id": "ward-deterioration-end",
+          "text": "Acknowledge the deterioration",
+          "nextNodeId": "ward-admitted-no-treatment",
+          "timeCost": 0,
+          "effects": [],
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "antibiotics-given"
+            }
+          }
+        }
+      ]
+    },
+    "ward-admitted-no-treatment": {
+      "id": "ward-admitted-no-treatment",
+      "type": "outcome",
+      "outcomeId": "outcome-ward-no-treatment",
+      "text": "Daniel deteriorates to sepsis on the ward.\n\nWithin 30 minutes of admission, his observations collapse. The ward team have no management plan to act on — no standing antibiotic orders, no fluid prescription, no escalation criteria documented. They escalate to the medical registrar, who transfers him to the High Dependency Unit.\n\nHDU course: IV antibiotics commenced, vasopressors required overnight, non-invasive ventilation for 18 hours. Stepped down day 4, discharged day 9.\n\n─────────────────────────────────────────────\nDEBRIEF\n\nYou admitted Daniel to the ward before establishing treatment.\n\nAdmission is a disposition decision — it determines where the patient goes, not what happens to them. The ward is a monitoring environment, not a resuscitation space. Without IV antibiotics, IV fluids, and a documented management plan already in motion at the time of admission:\n• The ward team received an acutely unwell, untreated patient\n• There were no standing orders to guide escalation\n• When Daniel deteriorated, there was nothing in place to fall back on\n\nThe correct sequence for moderate-severe CAP:\n  ✗  Admit → then treat (too late — patient deteriorates in transit)\n  ✓  Diagnose → treat (IV antibiotics + O₂ + fluids in ED) → then admit with a plan\n\nDoor-to-antibiotic time is measured from diagnosis, not from ward arrival. Starting antibiotics in the ED before admission is a measurable quality standard — and the standard you missed here.",
+      "effects": [
+        { "type": "add_knowledge", "knowledgeId": "ward-no-treatment-end" }
+      ]
+    },
+    "delayed-treatment-path": {
+      "id": "delayed-treatment-path",
+      "type": "event",
+      "text": "One hour later — URGENT\n\nThe nurse calls you urgently. Daniel has deteriorated:\n\nHR 122 | BP 96/58 | RR 28 | SpO₂ 88% on 2L O₂ | Temp 39.8°C\n\nHe is now confused — he cannot tell you the correct date.\n\nHe meets Sepsis-3 criteria:\n• Suspected infection ✓\n• Acute organ dysfunction: SOFA score increased ≥2\n  — New confusion (CNS)\n  — SpO₂ 88% despite supplemental O₂ (respiratory)\n  — BP 96/58 (cardiovascular)\n\nThis patient is in SEPSIS. The delay in antibiotics has allowed systemic progression. The Surviving Sepsis Campaign recommends antibiotics within 1 hour of sepsis recognition.\n\nYou must act immediately.",
+      "effects": [
+        {
+          "type": "add_condition",
+          "conditionId": "early-sepsis",
+          "severity": "moderate"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "sepsis-developed"
+        }
+      ],
+      "choices": [
+        {
+          "id": "crash-intervention",
+          "text": "Sepsis bundle: blood cultures NOW, IV antibiotics, IV fluid bolus, high-flow O₂, urgent bloods, escalate",
+          "nextNodeId": "sepsis-rescue",
+          "timeCost": 15,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "antibiotics-given",
+              "points": 300,
+              "reason": "Antibiotics finally administered — but late recognition of sepsis has complicated the course",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "blood-cultures-before-abx",
+              "points": 100,
+              "reason": "Blood cultures collected before antibiotics, even in the emergency",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_knowledge",
+              "knowledgeId": "antibiotics-given"
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "heartRate",
+              "delta": -12
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "bloodPressure.systolic",
+              "delta": 12
+            },
+            {
+              "type": "adjust_vital",
+              "vital": "oxygenSaturation",
+              "delta": 4
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "inappropriate-discharge": {
+      "id": "inappropriate-discharge",
+      "type": "outcome",
+      "outcomeId": "outcome-discharged-inappropriately",
+      "text": "Daniel is discharged with: oral amoxicillin 500mg TDS for 5 days and advice to return if he worsens.\n\nHe deteriorates at home overnight. His partner calls an ambulance at 03:00.\n\nOn arrival: HR 128 | BP 88/52 | RR 32 | SpO₂ 82% on air | Temp 40.1°C\n\nHe is admitted to the ICU with septic shock requiring non-invasive ventilation and vasopressors.\n\n─────────────────────────────────────────────\nDEBRIEF\n\nCURB-65 = 0 does not always mean safe to discharge. Clinical context always overrides scoring tools:\n• SpO₂ 94% on air is clinically significant and requires O₂ — this alone warrants admission for monitoring\n• PCT 2.8 ng/mL indicates significant systemic bacterial response\n• Mild renal impairment from dehydration requires IV fluids\n• Lives alone — poor social support\n\nOral antibiotics and outpatient follow-up are appropriate for mild CAP (CURB-65 0–1, no hypoxaemia, no comorbidities). This case did not meet that threshold.",
+      "effects": []
+    },
+    "abx-without-cultures-path": {
+      "id": "abx-without-cultures-path",
+      "type": "decision",
+      "text": "IV amoxicillin-clavulanate is now running.\n\nNursing staff realise blood cultures were never drawn before the antibiotics started. They ask if you want them drawn now.\n\nNote: Once antibiotics are in the bloodstream, blood cultures have significantly reduced yield. The opportunity to identify the causative organism has likely passed.\n\nWhat do you do next?",
+      "effects": [],
+      "choices": [
+        {
+          "id": "abx-cultures-now-too-late",
+          "text": "Draw blood cultures now anyway — even low yield is better than none",
+          "nextNodeId": "treatment-given",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "blood-cultures-late",
+              "points": -30,
+              "reason": "Blood cultures drawn after antibiotics are started — significantly reduced diagnostic yield",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "abx-admit-proceed",
+          "text": "Proceed with admission — add atypical cover (doxycycline) and IV fluids",
+          "nextNodeId": "treatment-given",
+          "timeCost": 5,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "iv-fluids-given",
+              "points": 50,
+              "reason": "IV fluids initiated — appropriate",
+              "category": "critical-action"
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "admission-decision",
+              "points": 75,
+              "reason": "Correct admission decision",
+              "category": "critical-action"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    },
+    "sepsis-rescue": {
+      "id": "sepsis-rescue",
+      "type": "outcome",
+      "outcomeId": "outcome-sepsis-rescued",
+      "text": "The sepsis bundle is initiated promptly once you recognise the deterioration:\n• Blood cultures ×2 drawn\n• IV piperacillin-tazobactam commenced (broader spectrum given sepsis)\n• IV doxycycline added for atypical cover\n• 500 mL IV crystalloid bolus over 30 minutes\n• High-flow oxygen via non-rebreather mask\n• Urgent repeat bloods including lactate (2.8 mmol/L — elevated)\n\nDaniel is transferred to the High Dependency Unit (HDU) for monitoring.\n\nOver the next 24 hours he improves: fevers resolve, SpO₂ stabilises on 4L O₂, blood pressure normalises. He is stepped down to the ward on day 2 and discharged on day 5.\n\n─────────────────────────────────────────────\nDEBRIEF\n\nWithholding antibiotics to await culture results is not justified in a patient with confirmed pneumonia, hypoxaemia, and elevated PCT. This approach caused preventable deterioration to sepsis. While the outcome was ultimately good, the delay added patient risk, ICU resource utilisation, and a longer hospital stay.\n\nKey teaching: In moderate-to-severe CAP, antibiotics should be administered within 1 hour of diagnosis. Culture results inform de-escalation — not the initial decision.",
+      "effects": []
+    },
+    "outcome-excellent": {
+      "id": "outcome-excellent",
+      "type": "outcome",
+      "outcomeId": "outcome-excellent",
+      "text": "Daniel Okafor is admitted to the respiratory medicine ward under the general medicine team.\n\nTreatment summary:\n• IV amoxicillin-clavulanate 1.2g q8h\n• Oral doxycycline 100mg BD\n• IV normal saline 1L over 4 hours (for rehydration)\n• Supplemental O₂ via nasal prongs, titrated ≥94%\n• Paracetamol 1g q6h (antipyretic and analgesia)\n• Thromboprophylaxis: low-molecular-weight heparin per protocol\n\nClinical course:\nDay 1: Fevers reduce, feels slightly better\nDay 2: Oral intake improving, SpO₂ 96% on air\nDay 3: Apyrexial, SpO₂ 97% on room air, switched to oral antibiotics\nDay 4: Discharged home with 5 days of oral amoxicillin-clavulanate and doxycycline\n\nBlood cultures: No growth after 5 days — common in CAP (organism identified in only ~25% of hospitalised CAP cases).\n\n─────────────────────────────────────────────\nDEBRIEF\n\nExcellent work. This was a textbook approach to moderate community-acquired pneumonia:\n\n✓ Early oxygen for SpO₂ 94%\n✓ CXR confirming right lower lobe consolidation\n✓ Blood cultures before antibiotics (antibiotic stewardship)\n✓ Dual-agent therapy (beta-lactam + atypical cover)\n✓ IV route for moderate severity + hypoxaemia\n✓ IV fluids for mild pre-renal impairment\n✓ Admission decision with clinical judgment beyond CURB-65",
+      "effects": []
+    },
+    "outcome-excellent-with-sputum": {
+      "id": "outcome-excellent-with-sputum",
+      "type": "outcome",
+      "outcomeId": "outcome-excellent",
+      "text": "Daniel is admitted to the respiratory medicine ward.\n\nSputum gram stain: Gram-positive diplococci — consistent with Streptococcus pneumoniae.\nSputum culture (day 2): S. pneumoniae sensitive to penicillin — de-escalation to IV amoxicillin alone on day 2.\n\nTreatment course:\nDay 1–2: IV amoxicillin-clavulanate + doxycycline\nDay 2 onwards: IV amoxicillin (de-escalated based on sensitivities)\nDay 4: Switched to oral amoxicillin and discharged\n\n─────────────────────────────────────────────\nDEBRIEF\n\nExceptional performance. Your sputum culture enabled antibiotic de-escalation — a hallmark of good antibiotic stewardship. This reduces adverse effects, Clostridioides difficile risk, and selection pressure for resistant organisms.\n\nA small but meaningful clinical win that reflects the habits of an excellent clinician.",
+      "effects": []
+    }
+  },
+  "freeActionEffects": {
+    "tests": {
+      "chest-xray": [
+        { "type": "result_test", "testId": "chest-xray" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "You review the film at the light box. Right lower zone — patchy opacity with obliteration of the right hemidiaphragm. Bronchial breathing on your exam, dullness to percussion — it all fits. Right lower lobe consolidation. This is community-acquired pneumonia until proven otherwise."
+        },
+        {
+          "type": "reveal_condition",
+          "conditionId": "community-acquired-pneumonia"
+        },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "cxr-consolidation-confirmed"
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "cxr-ordered",
+          "points": 150,
+          "reason": "Chest X-ray ordered — essential investigation in fever with respiratory symptoms",
+          "category": "critical-action"
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "cxr-interpreted-correctly",
+          "points": 75,
+          "reason": "CXR correctly identified right lower lobe consolidation — confirms CAP diagnosis",
+          "category": "critical-action"
+        }
+      ],
+      "cbc": [
+        { "type": "result_test", "testId": "cbc" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "CBC back. WBC is elevated with a neutrophilia — consistent with an acute bacterial process. Haemoglobin is normal, platelets are normal. The picture points to a focal bacterial infection, not a systemic or haematological cause."
+        },
+        { "type": "add_knowledge", "knowledgeId": "bloods-resulted" },
+        {
+          "type": "add_score_event",
+          "actionId": "bloods-drawn",
+          "points": 75,
+          "reason": "Blood tests drawn (CBC) — essential workup for suspected bacterial infection",
+          "category": "critical-action"
+        }
+      ],
+      "bmp": [
+        { "type": "result_test", "testId": "bmp" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "BMP back. Electrolytes are fine — sodium and potassium both normal. Creatinine is mildly elevated at 104 µmol/L, consistent with pre-renal impairment from two days of poor oral intake and reduced fluid intake. Not severe, but clinically relevant: IV fluids are appropriate to address dehydration, and NSAIDs should be avoided given the renal context. Urea is not part of this panel — check it separately if you need a precise CURB-65 score."
+        }
+      ],
+      "crp": [
+        { "type": "result_test", "testId": "crp" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "CRP is markedly elevated — this level of inflammation is consistent with a significant bacterial infection. Combined with the CXR findings and clinical picture, it reinforces the diagnosis of CAP and the need for prompt antibiotic treatment."
+        },
+        { "type": "add_knowledge", "knowledgeId": "bacterial-markers-high" }
+      ],
+      "blood-cultures": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Blood cultures collected and sent to microbiology. Results will take 24–48 hours. If a bacteraemia is present and cultures were drawn before antibiotics, there is a good chance of isolating the organism — potentially allowing de-escalation of therapy based on sensitivities.",
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "antibiotics-given"
+            }
+          }
+        },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Blood cultures collected and sent — however, antibiotics were administered before collection. The yield of blood cultures taken after antibiotics is significantly reduced. In future, always draw cultures first.",
+          "condition": {
+            "op": "has_knowledge",
+            "knowledgeId": "antibiotics-given"
+          }
+        },
+        { "type": "add_knowledge", "knowledgeId": "blood-cultures-drawn" },
+        {
+          "type": "add_score_event",
+          "actionId": "blood-cultures-before-abx",
+          "points": 100,
+          "reason": "Blood cultures collected before antibiotics — correct practice preserving microbiological data",
+          "category": "critical-action",
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "antibiotics-given"
+            }
+          }
+        }
+      ],
+      "procalcitonin": [
+        { "type": "result_test", "testId": "procalcitonin" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Procalcitonin is elevated, supporting a bacterial rather than viral aetiology. While it is primarily useful for guiding antibiotic duration and de-escalation decisions, it adds weight to the diagnosis of bacterial CAP."
+        }
+      ],
+      "lactate": [
+        { "type": "result_test", "testId": "lactate" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Lactate is within normal limits. This is reassuring — a significantly elevated lactate would raise concern for septic shock and trigger a more aggressive resuscitation approach. For now, Daniel does not meet septic shock criteria."
+        }
+      ],
+      "abg": [
+        { "type": "result_test", "testId": "abg" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "ABG (room air): pH 7.42, PaO₂ 68 mmHg, PaCO₂ 36 mmHg, HCO₃ 23 mmol/L — Type 1 (hypoxaemic) respiratory failure. PaO₂ 68 mmHg confirms significant hypoxaemia. The low PaCO₂ reflects compensatory tachypnoea; Daniel is not tiring and there is no CO₂ retention. Normal bicarbonate confirms this is acute, not chronic. Importantly, this rules out Type 2 failure which would demand a more cautious oxygen delivery strategy. Continue supplemental oxygen targeting SpO₂ ≥ 94%."
+        }
+      ],
+      "urinalysis": [
+        { "type": "result_test", "testId": "urinalysis" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Urinalysis: clear, leukocyte esterase negative, nitrites negative, WBC 0–2/hpf — within normal limits. A urinary source has been effectively excluded. While it is always appropriate to consider urinary sepsis in a febrile patient, Daniel has no urinary symptoms whatsoever and his clinical picture is entirely respiratory. This test adds 20 minutes without changing your management — the higher-priority workup (CXR, bloods) should take precedence."
+        },
+        { "type": "add_knowledge", "knowledgeId": "uti-excluded-on-ua" },
+        {
+          "type": "add_score_event",
+          "actionId": "urinalysis-low-yield",
+          "points": -20,
+          "reason": "Urinalysis has very low yield in a male with no urinary symptoms and a clear respiratory history — delays higher-priority investigations",
+          "category": "penalty"
+        }
+      ],
+      "respiratory-viral-panel": [
+        { "type": "result_test", "testId": "respiratory-viral-panel" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Multiplex respiratory viral PCR: influenza A/B negative, RSV negative, SARS-CoV-2 negative, rhinovirus negative — no common respiratory viruses detected. This further supports a bacterial aetiology. Combined with the elevated inflammatory markers and right lower lobe consolidation on CXR, community-acquired pneumonia caused by a bacterial organism is now your working diagnosis. A negative viral panel is also useful for antibiotic stewardship — it removes any residual hesitation about committing to antibacterial treatment."
+        },
+        { "type": "add_knowledge", "knowledgeId": "viral-causes-excluded" },
+        {
+          "type": "add_score_event",
+          "actionId": "viral-panel-ordered",
+          "points": 25,
+          "reason": "Respiratory viral panel ordered — supports antibiotic stewardship and confirms bacterial aetiology",
+          "category": "optional-bonus"
+        }
+      ],
+      "sputum-culture": [
+        { "type": "result_test", "testId": "sputum-culture" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Sputum sent for gram stain and culture. Preliminary gram stain (available within hours): gram-positive diplococci — consistent with Streptococcus pneumoniae, the most common CAP pathogen. Culture with full sensitivity results expected in 24–48 hours. If sensitivities confirm penicillin-susceptible Streptococcus pneumoniae, you may be able to de-escalate to a narrower antibiotic. This is excellent antibiotic stewardship practice."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "sputum-culture-sent",
+          "points": 30,
+          "reason": "Sputum culture sent before antibiotics — enables antibiotic de-escalation based on organism sensitivities",
+          "category": "optional-bonus"
+        }
+      ]
+    },
+    "medications": {
+      "oxygen": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "You apply supplemental oxygen via nasal prongs, targeting SpO₂ ≥ 95%. Daniel's laboured breathing eases slightly within a few minutes. Keeping his saturations up is the priority while you work through the workup."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "oxygen-given",
+          "points": 50,
+          "reason": "Supplemental oxygen applied for SpO₂ < 95% — correct first step",
+          "category": "critical-action"
+        },
+        { "type": "add_knowledge", "knowledgeId": "oxygen-applied" }
+      ],
+      "amoxicillin-clavulanate-iv": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "You prescribe amoxicillin-clavulanate 1.2 g IV — a broad-spectrum beta-lactam covering the most common CAP pathogens including Streptococcus pneumoniae. The nurse confirms the dose is running. This marks your door-to-antibiotic time — an important quality metric for hospitalised CAP. Earlier is better."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "antibiotics-given",
+          "points": 300,
+          "reason": "Appropriate beta-lactam antibiotic (amoxicillin-clavulanate IV) administered — core CAP treatment",
+          "category": "critical-action"
+        },
+        { "type": "adjust_vital", "vital": "heartRate", "delta": -8 },
+        { "type": "adjust_vital", "vital": "oxygenSaturation", "delta": 2 },
+        {
+          "type": "add_score_event",
+          "actionId": "redundant-beta-lactam",
+          "points": -50,
+          "reason": "Two beta-lactam antibiotics prescribed — amoxicillin-clavulanate and ceftriaxone have overlapping cover. Dual beta-lactam therapy adds toxicity without benefit; dual-agent CAP therapy means a beta-lactam plus an atypical agent (e.g. doxycycline), not two beta-lactams.",
+          "category": "penalty",
+          "condition": {
+            "op": "has_knowledge",
+            "knowledgeId": "antibiotics-given"
+          }
+        },
+        { "type": "add_knowledge", "knowledgeId": "antibiotics-given" }
+      ],
+      "doxycycline-po": [
+        { "type": "add_knowledge", "knowledgeId": "atypical-cover-given" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Doxycycline 100 mg PO added to cover atypical organisms — Mycoplasma pneumoniae, Chlamydophila, and Legionella. In a 34-year-old community case, atypical pathogens account for a significant proportion of CAP and should not be overlooked. Dual-agent coverage is standard."
+        }
+      ],
+      "normal-saline-bolus": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "500 mL normal saline bolus commenced. Daniel has had poor oral intake for two days and his tachycardia likely has a dehydration component alongside the infection. A fluid challenge is appropriate, and the mildly elevated creatinine supports giving IV fluids to protect renal function."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "iv-fluids-given",
+          "points": 50,
+          "reason": "IV fluids given for tachycardia and dehydration",
+          "category": "critical-action"
+        }
+      ],
+      "acetaminophen-iv": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Paracetamol 1 g IV administered. Within 30 minutes Daniel's pleuritic chest pain eases noticeably and his temperature begins to trend down. Regular paracetamol is first-line analgesia for pleuritic pain — it is safe with his mildly elevated creatinine (unlike NSAIDs), has a reliable antipyretic effect, and improves patient comfort while you work through the definitive workup."
+        },
+        { "type": "adjust_vital", "vital": "temperature", "delta": -0.4 },
+        { "type": "adjust_vital", "vital": "painScore", "delta": -2 }
+      ],
+      "ceftriaxone": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Ceftriaxone 1 g IV commenced — a third-generation cephalosporin with good activity against Streptococcus pneumoniae and other typical CAP pathogens. However, ceftriaxone has no activity against atypical organisms: Mycoplasma pneumoniae, Chlamydophila pneumoniae, and Legionella pneumophila are all intrinsically resistant to beta-lactams. IDSA/ATS CAP guidelines recommend dual-agent therapy for hospitalised patients — a beta-lactam plus an atypical agent (e.g. doxycycline or azithromycin). Consider adding doxycycline to complete your regimen."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "antibiotics-given",
+          "points": 300,
+          "reason": "Antibiotic (ceftriaxone) administered — appropriate beta-lactam for CAP; note: add atypical cover (doxycycline) to complete dual-agent therapy",
+          "category": "critical-action"
+        },
+        { "type": "adjust_vital", "vital": "heartRate", "delta": -6 },
+        { "type": "adjust_vital", "vital": "oxygenSaturation", "delta": 1 },
+        {
+          "type": "add_score_event",
+          "actionId": "redundant-beta-lactam",
+          "points": -50,
+          "reason": "Two beta-lactam antibiotics prescribed — amoxicillin-clavulanate and ceftriaxone have overlapping cover. Dual beta-lactam therapy adds toxicity without benefit; dual-agent CAP therapy means a beta-lactam plus an atypical agent (e.g. doxycycline), not two beta-lactams.",
+          "category": "penalty",
+          "condition": {
+            "op": "has_knowledge",
+            "knowledgeId": "antibiotics-given"
+          }
+        },
+        { "type": "add_knowledge", "knowledgeId": "antibiotics-given" }
+      ],
+      "ibuprofen": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Ibuprofen 400 mg PO administered for pleuritic pain and fever. NSAIDs are effective analgesics and have an antipyretic effect — pleuritic pain often responds well to them. However, Daniel has mild creatinine elevation consistent with dehydration. NSAIDs inhibit renal prostaglandin synthesis and can worsen pre-renal acute kidney injury. Paracetamol is the safer first-line choice here. If NSAIDs are continued, monitor renal function closely and ensure adequate fluid resuscitation."
+        },
+        { "type": "adjust_vital", "vital": "temperature", "delta": -0.3 },
+        { "type": "adjust_vital", "vital": "painScore", "delta": -2 },
+        {
+          "type": "add_score_event",
+          "actionId": "nsaid-renal-concern",
+          "points": -75,
+          "reason": "NSAIDs prescribed to a patient with pre-renal creatinine elevation — NSAIDs inhibit renal prostaglandins and can precipitate acute kidney injury. Paracetamol is the correct first-line analgesic here.",
+          "category": "penalty"
+        }
+      ]
+    },
+    "procedures": {
+      "draw-blood-cultures": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "You draw two sets of blood cultures — one from each arm — using full sterile technique and send them to microbiology. Results take 24–48 hours. If a bacteraemia is present and cultures were drawn before antibiotics, there is a good chance of isolating the organism, enabling targeted de-escalation of therapy.",
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "antibiotics-given"
+            }
+          }
+        },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Blood cultures drawn and sent to microbiology — however, antibiotics were already administered before collection. The yield of cultures taken after antibiotic exposure is significantly reduced. In future, always draw cultures before giving antibiotics to preserve microbiological data.",
+          "condition": {
+            "op": "has_knowledge",
+            "knowledgeId": "antibiotics-given"
+          }
+        },
+        { "type": "add_knowledge", "knowledgeId": "blood-cultures-drawn" },
+        {
+          "type": "add_score_event",
+          "actionId": "blood-cultures-before-abx",
+          "points": 100,
+          "reason": "Blood cultures collected before antibiotics — correct practice preserving microbiological data",
+          "category": "critical-action",
+          "condition": {
+            "op": "not",
+            "condition": {
+              "op": "has_knowledge",
+              "knowledgeId": "antibiotics-given"
+            }
+          }
+        }
+      ],
+      "severity-assessment": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "You apply the CURB-65 score. Confusion — no (0). Urea not yet available — assume 0. Respiratory rate ≥ 30 — RR is 22, so 0. Blood pressure < 90/60 — BP is 118/76, so 0. Age ≥ 65 — Daniel is 34, so 0. CURB-65 = 0. By guideline, a score of 0 suggests potential outpatient management — but CURB-65 is a tool, not a decision. Daniel has SpO₂ 94% on air, significant systemic inflammatory markers, mild pre-renal impairment, and lives alone. Clinical judgement overrides the score: he requires hospital admission for IV antibiotics, supplemental oxygen, and monitoring."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "severity-scored",
+          "points": 75,
+          "reason": "CAP severity assessed using CURB-65 — guides antibiotic route and disposition decision",
+          "category": "critical-action"
+        }
+      ],
+      "admit-to-ward": [
+        { "type": "add_knowledge", "knowledgeId": "admitted-to-ward" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "You admit Daniel to the respiratory medicine ward. The bed manager is notified and a bed allocated. Nursing staff complete the admission assessment and attach him to continuous monitoring. A ward plan will need to be documented once investigations and treatment are underway."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "admission-decision",
+          "points": 75,
+          "reason": "Patient admitted to ward — correct disposition for moderate CAP with hypoxaemia",
+          "category": "critical-action"
+        },
+        {
+          "type": "trigger_event",
+          "eventId": "ward-deterioration",
+          "delayMinutes": 30
+        }
+      ],
+      "iv-access-peripheral": [
+        { "type": "add_knowledge", "knowledgeId": "iv-access-established" },
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "18G peripheral IV cannula sited in the right antecubital fossa, flushed and confirmed patent. Good preparation — IV access is needed before any IV medications or fluids can be given. The nursing staff note the cannula in Daniel's chart."
+        }
+      ],
+      "12-lead-ecg-monitoring": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "narrative",
+          "text": "Continuous cardiac monitoring applied. In any acutely unwell patient with tachycardia, baseline ECG monitoring is appropriate standard care — it catches arrhythmias and rate changes early. The monitor shows sinus tachycardia at 104 bpm; no arrhythmia, no ST changes. The tachycardia is consistent with the fever, pain, and systemic infection. No cardiac concern at this time."
+        }
+      ]
+    }
+  },
+  "endCondition": {
+    "op": "or",
+    "conditions": [
+      {
+        "op": "and",
+        "conditions": [
+          { "op": "has_knowledge", "knowledgeId": "antibiotics-given" },
+          { "op": "has_knowledge", "knowledgeId": "admitted-to-ward" }
+        ]
+      },
+      { "op": "has_knowledge", "knowledgeId": "ward-no-treatment-end" }
+    ]
+  },
+  "relevantTests": [
+    "chest-xray",
+    "cbc",
+    "bmp",
+    "crp",
+    "blood-cultures",
+    "procalcitonin",
+    "lactate",
+    "abg",
+    "respiratory-viral-panel",
+    "urinalysis",
+    "sputum-culture",
+    "troponin-i",
+    "12-lead-ecg",
+    "lipid-panel",
+    "echo",
+    "coagulation-screen",
+    "urine-culture"
+  ],
+  "relevantMedications": [
+    "oxygen",
+    "amoxicillin-clavulanate-iv",
+    "doxycycline-po",
+    "normal-saline-bolus",
+    "acetaminophen-iv",
+    "ceftriaxone",
+    "ibuprofen",
+    "morphine",
+    "vancomycin",
+    "norepinephrine",
+    "ondansetron",
+    "aspirin"
+  ],
+  "relevantProcedures": [
+    "iv-access-peripheral",
+    "draw-blood-cultures",
+    "severity-assessment",
+    "admit-to-ward",
+    "12-lead-ecg-monitoring",
+    "intubation-rsi",
+    "chest-tube",
+    "foley-catheter",
+    "lumbar-puncture",
+    "nasogastric-tube"
+  ]
+}

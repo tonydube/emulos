@@ -1,0 +1,470 @@
+{
+  "12-lead-ecg": {
+    "id": "12-lead-ecg",
+    "name": "12-Lead Electrocardiogram",
+    "category": "cardiology",
+    "defaultResultTime": 10,
+    "genericResult": {
+      "summary": "ECG resulted",
+      "values": {},
+      "narrative": "The 12-lead ECG has been obtained and reviewed."
+    }
+  },
+  "troponin-i": {
+    "id": "troponin-i",
+    "name": "Troponin I (high-sensitivity)",
+    "category": "cardiology",
+    "defaultResultTime": 60,
+    "genericResult": {
+      "summary": "Troponin I resulted",
+      "values": { "troponinI_ngL": 14 },
+      "narrative": "High-sensitivity troponin I is within normal limits (<52 ng/L)."
+    }
+  },
+  "chest-xray": {
+    "id": "chest-xray",
+    "name": "Chest X-Ray (PA and Lateral)",
+    "category": "radiology",
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "CXR resulted",
+      "values": {},
+      "narrative": "The chest X-ray has been completed and reviewed."
+    }
+  },
+  "abg": {
+    "id": "abg",
+    "name": "Arterial Blood Gas",
+    "category": "pulmonology",
+    "defaultResultTime": 15,
+    "genericResult": {
+      "summary": "ABG resulted",
+      "values": {
+        "pH": 7.4,
+        "pCO2_mmHg": 40,
+        "pO2_mmHg": 90,
+        "HCO3_mEqL": 24
+      },
+      "narrative": "ABG shows no significant acid-base disturbance."
+    }
+  },
+  "cbc": {
+    "id": "cbc",
+    "name": "Complete Blood Count",
+    "category": "hematology",
+    "defaultResultTime": 45,
+    "genericResult": {
+      "summary": "CBC resulted",
+      "values": {
+        "WBC_k_uL": 8.5,
+        "Hgb_g_dL": 13.8,
+        "Plt_k_uL": 220
+      },
+      "narrative": "CBC is within normal limits."
+    }
+  },
+  "bmp": {
+    "id": "bmp",
+    "name": "Basic Metabolic Panel",
+    "category": "chemistries",
+    "defaultResultTime": 45,
+    "genericResult": {
+      "summary": "BMP resulted",
+      "values": {
+        "Na_mEqL": 138,
+        "K_mEqL": 4.1,
+        "Cr_mg_dL": 1.0,
+        "glucose_mg_dL": 112
+      },
+      "narrative": "Basic chemistries are within normal limits."
+    }
+  },
+  "lipid-panel": {
+    "id": "lipid-panel",
+    "name": "Fasting Lipid Panel",
+    "category": "chemistries",
+    "defaultResultTime": 60,
+    "genericResult": {
+      "summary": "Lipid panel resulted",
+      "values": {
+        "totalCholesterol_mg_dL": 210,
+        "LDL_mg_dL": 145,
+        "HDL_mg_dL": 38,
+        "triglycerides_mg_dL": 190
+      },
+      "narrative": "LDL is elevated at 145 mg/dL. HDL is below the optimal threshold. Triglycerides are borderline high."
+    }
+  },
+  "echo": {
+    "id": "echo",
+    "name": "Transthoracic Echocardiogram",
+    "category": "cardiology",
+    "defaultResultTime": 90,
+    "genericResult": {
+      "summary": "Echo resulted",
+      "values": { "EF_percent": 60 },
+      "narrative": "Normal left ventricular function. Ejection fraction 60%. No significant valvular abnormality."
+    }
+  },
+  "urine-pregnancy-test": {
+    "id": "urine-pregnancy-test",
+    "name": "Urine Pregnancy Test (hCG)",
+    "category": "obstetric",
+    "specialties": ["obstetrics"],
+    "defaultResultTime": 5,
+    "genericResult": {
+      "summary": "Urine hCG: Positive",
+      "values": { "result": "positive" },
+      "narrative": "Urine pregnancy test is positive, confirming the presence of hCG. Sensitivity threshold ~25 mIU/mL."
+    }
+  },
+  "serum-beta-hcg": {
+    "id": "serum-beta-hcg",
+    "name": "Serum β-hCG (Quantitative)",
+    "category": "obstetric",
+    "specialties": ["obstetrics"],
+    "defaultResultTime": 45,
+    "genericResult": {
+      "summary": "Serum β-hCG resulted",
+      "values": { "hCG_mIU_mL": 1800 },
+      "narrative": "Quantitative serum β-hCG is 1,800 mIU/mL. This is below the typical transvaginal ultrasound discriminatory zone (~3,000 mIU/mL), but a gestational sac should be visible at this level with TVUS if IUP."
+    }
+  },
+  "transvaginal-ultrasound": {
+    "id": "transvaginal-ultrasound",
+    "name": "Transvaginal Ultrasound (TVUS)",
+    "category": "obstetric",
+    "specialties": ["obstetrics"],
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "TVUS resulted",
+      "values": {},
+      "narrative": "Transvaginal ultrasound has been performed."
+    }
+  },
+  "transabdominal-ultrasound": {
+    "id": "transabdominal-ultrasound",
+    "name": "Transabdominal Ultrasound (TAUS)",
+    "category": "obstetric",
+    "specialties": ["obstetrics"],
+    "defaultResultTime": 20,
+    "genericResult": {
+      "summary": "TAUS resulted",
+      "values": {},
+      "narrative": "Transabdominal ultrasound has been performed."
+    }
+  },
+  "rh-blood-type": {
+    "id": "rh-blood-type",
+    "name": "Blood Type and Rh Factor",
+    "category": "hematology",
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "Blood type and Rh: O negative",
+      "values": { "bloodType": "O", "Rh": "negative" },
+      "narrative": "Patient is O negative. Rh immunisation prophylaxis (Rho(D) immune globulin) is indicated after any bleeding event in an Rh-negative pregnancy."
+    }
+  },
+  "progesterone-level": {
+    "id": "progesterone-level",
+    "name": "Serum Progesterone",
+    "category": "obstetric",
+    "specialties": ["obstetrics"],
+    "defaultResultTime": 60,
+    "genericResult": {
+      "summary": "Progesterone resulted",
+      "values": { "progesterone_ng_mL": 8 },
+      "narrative": "Serum progesterone 8 ng/mL. Levels <5 ng/mL suggest non-viable pregnancy; >25 ng/mL strongly suggests viable IUP. This intermediate value is non-diagnostic alone."
+    }
+  },
+  "urinalysis": {
+    "id": "urinalysis",
+    "name": "Urinalysis with Microscopy",
+    "category": "microbiology",
+    "defaultResultTime": 20,
+    "genericResult": {
+      "summary": "Urinalysis resulted",
+      "values": {
+        "leukocyteEsterase": "negative",
+        "nitrites": "negative",
+        "WBC_per_hpf": 2
+      },
+      "narrative": "Urinalysis: clear urine, no leukocyte esterase, no nitrites, WBC 0-2/hpf. No evidence of urinary tract infection."
+    }
+  },
+  "urine-culture": {
+    "id": "urine-culture",
+    "name": "Urine Culture and Sensitivity",
+    "category": "microbiology",
+    "defaultResultTime": 2880,
+    "genericResult": {
+      "summary": "Urine culture pending (48-72h)",
+      "values": {},
+      "narrative": "Urine culture sent. Preliminary result pending — final sensitivity results in 48–72 hours."
+    }
+  },
+  "blood-cultures": {
+    "id": "blood-cultures",
+    "name": "Blood Cultures (2 sets)",
+    "category": "microbiology",
+    "defaultResultTime": 2880,
+    "genericResult": {
+      "summary": "Blood cultures sent (×2 sets)",
+      "values": {},
+      "narrative": "Two sets of blood cultures collected from separate sites before antibiotic administration. Preliminary results pending 48–72 hours."
+    }
+  },
+  "sputum-culture": {
+    "id": "sputum-culture",
+    "name": "Sputum Culture and Gram Stain",
+    "category": "microbiology",
+    "defaultResultTime": 1440,
+    "genericResult": {
+      "summary": "Sputum culture sent",
+      "values": {},
+      "narrative": "Sputum sent for gram stain and culture. Preliminary report: gram-positive diplococci — consistent with Streptococcus pneumoniae. Full sensitivity pending."
+    }
+  },
+  "crp": {
+    "id": "crp",
+    "name": "C-Reactive Protein (CRP)",
+    "category": "chemistries",
+    "defaultResultTime": 45,
+    "genericResult": {
+      "summary": "CRP resulted",
+      "values": { "CRP_mg_L": 8.2 },
+      "narrative": "CRP 8.2 mg/L (reference <5 mg/L). Mildly elevated — consistent with early or mild inflammatory response. Does not reliably distinguish viral from bacterial infection."
+    }
+  },
+  "lactate": {
+    "id": "lactate",
+    "name": "Serum Lactate",
+    "category": "chemistries",
+    "defaultResultTime": 20,
+    "genericResult": {
+      "summary": "Lactate resulted",
+      "values": { "lactate_mmol_L": 1.6 },
+      "narrative": "Serum lactate 1.6 mmol/L (normal <2 mmol/L). No evidence of tissue hypoperfusion at this time."
+    }
+  },
+  "procalcitonin": {
+    "id": "procalcitonin",
+    "name": "Procalcitonin (PCT)",
+    "category": "chemistries",
+    "defaultResultTime": 60,
+    "genericResult": {
+      "summary": "Procalcitonin resulted",
+      "values": { "PCT_ng_mL": 0.8 },
+      "narrative": "Procalcitonin 0.8 ng/mL. Values ≥0.25 ng/mL suggest bacterial infection; ≥0.5 ng/mL supports antibiotic initiation; values >2 suggest more severe bacterial infection or sepsis. This result supports a bacterial aetiology."
+    }
+  },
+  "respiratory-viral-panel": {
+    "id": "respiratory-viral-panel",
+    "name": "Respiratory Viral Panel (PCR)",
+    "category": "microbiology",
+    "defaultResultTime": 90,
+    "genericResult": {
+      "summary": "Viral panel resulted",
+      "values": {
+        "influenzaA": "negative",
+        "influenzaB": "negative",
+        "RSV": "negative",
+        "SARS-CoV-2": "negative"
+      },
+      "narrative": "Multiplex respiratory viral PCR: Influenza A/B negative, RSV negative, SARS-CoV-2 negative. No common respiratory viruses detected. Result supports a bacterial rather than viral aetiology."
+    }
+  },
+  "ctg": {
+    "id": "ctg",
+    "name": "Cardiotocograph (Electronic Fetal Monitoring)",
+    "category": "obstetric",
+    "defaultResultTime": 5,
+    "genericResult": {
+      "summary": "CTG running",
+      "values": {},
+      "narrative": "Cardiotocograph applied. Continuous fetal heart rate and uterine activity monitoring in progress."
+    }
+  },
+  "coagulation-screen": {
+    "id": "coagulation-screen",
+    "name": "Coagulation Screen (PT / INR / APTT / Fibrinogen)",
+    "category": "hematology",
+    "defaultResultTime": 45,
+    "genericResult": {
+      "summary": "Coagulation screen resulted",
+      "values": {
+        "INR": 1.1,
+        "APTT_seconds": 32,
+        "fibrinogen_g_L": 3.2
+      },
+      "narrative": "Coagulation screen within normal limits. PT/INR 1.1, APTT 32 seconds, fibrinogen 3.2 g/L."
+    }
+  },
+  "group-and-save": {
+    "id": "group-and-save",
+    "name": "Group and Save / Crossmatch",
+    "category": "hematology",
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "Group and save resulted",
+      "values": {
+        "bloodGroup": "A",
+        "Rh": "positive",
+        "antibodyScreen": "negative"
+      },
+      "narrative": "Blood group A positive. No atypical red cell antibodies detected. Sample held for crossmatch — 2 units compatible packed red cells available within 20 minutes."
+    }
+  },
+  "urinalysis-feline": {
+    "id": "urinalysis-feline",
+    "name": "Urinalysis with Sediment Exam (Feline)",
+    "category": "microbiology",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 10,
+    "genericResult": {
+      "summary": "Feline UA resulted",
+      "values": {
+        "color": "amber",
+        "turbidity": "cloudy",
+        "specificGravity": 1.042,
+        "pH": 6.5,
+        "leukocyteEsterase": "3+",
+        "nitrites": "positive",
+        "blood": "3+",
+        "protein": "1+",
+        "WBC_per_hpf": 42,
+        "RBC_per_hpf": 18,
+        "bacteria": "many rod-shaped"
+      },
+      "narrative": "Urinalysis (cystocentesis sample): Amber, cloudy urine. Leukocyte esterase 3+, nitrites positive, blood 3+, protein 1+. Specific gravity 1.042 (concentrated). Sediment exam: 42 WBCs/hpf, 18 RBCs/hpf, many rod-shaped bacteria. Findings are highly consistent with bacterial urinary tract infection."
+    }
+  },
+  "urine-culture-feline": {
+    "id": "urine-culture-feline",
+    "name": "Urine Culture & Sensitivity (Feline)",
+    "category": "microbiology",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 4320,
+    "genericResult": {
+      "summary": "Urine culture sent (results 3–5 days)",
+      "values": {},
+      "narrative": "Urine culture submitted from cystocentesis sample. Preliminary report pending 3–5 days. Culture-guided therapy enables targeted antibiotic selection and reduces resistance pressure."
+    }
+  },
+  "feline-cbc": {
+    "id": "feline-cbc",
+    "name": "Complete Blood Count (Feline)",
+    "category": "hematology",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "Feline CBC resulted",
+      "values": {
+        "WBC_k_uL": 14.2,
+        "neutrophils_k_uL": 10.8,
+        "lymphocytes_k_uL": 2.6,
+        "Hgb_g_dL": 11.8,
+        "HCT_percent": 35,
+        "Plt_k_uL": 310
+      },
+      "narrative": "CBC: Mild leukocytosis (14.2 × 10³/µL) with neutrophilia (10.8 × 10³/µL) — consistent with active bacterial infection. Haematocrit 35% (low-normal for cats; reference 30–45%). Platelets normal. Results support a localised bacterial process."
+    }
+  },
+  "feline-chemistry-panel": {
+    "id": "feline-chemistry-panel",
+    "name": "Chemistry Panel (Feline)",
+    "category": "chemistries",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "Feline chemistry panel resulted",
+      "values": {
+        "BUN_mg_dL": 28,
+        "creatinine_mg_dL": 1.2,
+        "ALT_U_L": 45,
+        "ALP_U_L": 22,
+        "glucose_mg_dL": 118,
+        "totalProtein_g_dL": 7.4
+      },
+      "narrative": "Chemistry panel: BUN 28 mg/dL and creatinine 1.2 mg/dL are within normal feline reference ranges (BUN 14–36, Cr 0.6–2.4 mg/dL). Liver values normal. Glucose mildly elevated — likely stress hyperglycaemia (common in cats). Renal function intact; no evidence of upper tract involvement or azotaemia."
+    }
+  },
+  "abdominal-ultrasound-feline": {
+    "id": "abdominal-ultrasound-feline",
+    "name": "Abdominal Ultrasound (Feline)",
+    "category": "radiology",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 20,
+    "genericResult": {
+      "summary": "Abdominal ultrasound resulted",
+      "values": {},
+      "narrative": "Abdominal ultrasound (focused bladder/kidneys): Urinary bladder — mild wall thickening (3.5 mm; normal <1.7 mm), increased echogenicity of bladder contents, no uroliths (stones) identified. Urethra not obstructed. Kidneys — bilateral normal size and echogenicity; no pyelonephritis signs. No free abdominal fluid. Findings consistent with cystitis without urolithiasis or upper tract extension."
+    }
+  },
+  "ear-cytology-canine": {
+    "id": "ear-cytology-canine",
+    "name": "Ear Cytology (Canine)",
+    "category": "microbiology",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 20,
+    "genericResult": {
+      "summary": "Ear cytology resulted",
+      "values": {
+        "Malassezia_per_hpf": 17,
+        "bacteria": "rare cocci only",
+        "neutrophils": "moderate degenerate"
+      },
+      "narrative": "Ear cytology (right ear canal, Diff-Quik stained): Heavy Malassezia yeast — 15–20 'footprint-shaped' organisms per high-power field (diagnostic threshold >5/hpf with signs). Occasional non-significant cocci. Moderate degenerate neutrophils confirming active inflammation. No rod-shaped bacteria, no ear mites. Diagnosis: Malassezia otitis externa."
+    }
+  },
+  "ear-culture-canine": {
+    "id": "ear-culture-canine",
+    "name": "Ear Swab Culture & Sensitivity (Canine)",
+    "category": "microbiology",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 2880,
+    "genericResult": {
+      "summary": "Ear culture sent (results 2–3 days)",
+      "values": {},
+      "narrative": "Ear swab culture submitted. Preliminary: Malassezia pachydermatis — heavy growth. Susceptible to miconazole, clotrimazole, ketoconazole. No significant bacterial growth (contaminant level). Results confirm cytology: pure yeast infection, azole antifungals appropriate."
+    }
+  },
+  "canine-cbc": {
+    "id": "canine-cbc",
+    "name": "Complete Blood Count (Canine)",
+    "category": "hematology",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "Canine CBC resulted",
+      "values": {
+        "WBC_k_uL": 9.8,
+        "neutrophils_k_uL": 7.1,
+        "eosinophils_k_uL": 0.9,
+        "HCT_percent": 46,
+        "Plt_k_uL": 325
+      },
+      "narrative": "CBC: WBC 9.8 × 10³/µL — normal. Mild borderline eosinophilia (0.9 × 10³/µL; ref 0–0.9) — possible atopic contribution but not diagnostic alone. Haematocrit 46% — normal. Platelets normal. No significant leukocytosis or anaemia."
+    }
+  },
+  "canine-chemistry-panel": {
+    "id": "canine-chemistry-panel",
+    "name": "Chemistry Panel with T4 (Canine)",
+    "category": "chemistries",
+    "specialties": ["veterinary"],
+    "defaultResultTime": 30,
+    "genericResult": {
+      "summary": "Canine chemistry panel resulted",
+      "values": {
+        "ALT_U_L": 42,
+        "ALP_U_L": 65,
+        "BUN_mg_dL": 18,
+        "creatinine_mg_dL": 1.0,
+        "glucose_mg_dL": 102,
+        "totalProtein_g_dL": 7.2,
+        "T4_ug_dL": 2.4
+      },
+      "narrative": "Chemistry: Hepatic and renal values normal. T4 2.4 µg/dL (normal 1.0–4.0) — hypothyroidism unlikely as a primary driver. All values within reference ranges. No systemic disease identified."
+    }
+  }
+}
