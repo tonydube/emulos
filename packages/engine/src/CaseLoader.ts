@@ -259,6 +259,29 @@ function validateReferences(
     }
   }
 
+  // Threshold event node references (on conditions that this case actually
+  // uses) must point at nodes that exist in this case — otherwise
+  // NarrativeGraph.processPendingEvents will throw mid-session when the
+  // threshold is crossed.
+  const usedConditionIds = new Set<string>(
+    caseData.patient.conditions.hidden.map((c) => c.conditionId),
+  );
+  for (const conditionId of usedConditionIds) {
+    const condition = conditionsById.get(conditionId) as
+      | { thresholdEvents?: Array<{ eventNodeId?: string }> }
+      | undefined;
+    if (!condition?.thresholdEvents) continue;
+    for (const [idx, thresholdEvent] of condition.thresholdEvents.entries()) {
+      const eventNodeId = thresholdEvent.eventNodeId;
+      if (eventNodeId && !nodesById.has(eventNodeId)) {
+        issues.push({
+          path: `conditions.${conditionId}.thresholdEvents[${idx}].eventNodeId`,
+          message: `thresholdEvents references undefined node "${eventNodeId}" (condition "${conditionId}" is used by this case).`,
+        });
+      }
+    }
+  }
+
   return issues;
 }
 

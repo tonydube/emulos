@@ -6,7 +6,14 @@
     "specialty": "emergency",
     "difficulty": "intermediate",
     "estimatedMinutes": 20,
-    "tags": ["STEMI", "ACS", "ECG", "reperfusion", "cardiology", "ACLS"],
+    "tags": [
+      "STEMI",
+      "ACS",
+      "ECG",
+      "reperfusion",
+      "cardiology",
+      "ACLS"
+    ],
     "author": "emulos-content-team",
     "expansionPack": null,
     "requiredEngineVersion": ">=1.0.0"
@@ -167,6 +174,10 @@
           "timeCost": 3,
           "effects": [
             {
+              "type": "order_test",
+              "testId": "12-lead-ecg"
+            },
+            {
               "type": "add_score_event",
               "actionId": "order-ecg",
               "points": 100,
@@ -174,10 +185,7 @@
               "category": "critical-action"
             }
           ],
-          "condition": {
-            "op": "test_ordered",
-            "testId": "12-lead-ecg"
-          }
+          "condition": null
         },
         {
           "id": "history-first",
@@ -290,6 +298,10 @@
           "timeCost": 2,
           "effects": [
             {
+              "type": "order_test",
+              "testId": "12-lead-ecg"
+            },
+            {
               "type": "add_score_event",
               "actionId": "order-ecg",
               "points": 100,
@@ -297,10 +309,7 @@
               "category": "critical-action"
             }
           ],
-          "condition": {
-            "op": "test_ordered",
-            "testId": "12-lead-ecg"
-          }
+          "condition": null
         }
       ]
     },
@@ -458,6 +467,10 @@
           "timeCost": 2,
           "effects": [
             {
+              "type": "order_test",
+              "testId": "12-lead-ecg"
+            },
+            {
               "type": "add_score_event",
               "actionId": "order-ecg",
               "points": 100,
@@ -465,10 +478,7 @@
               "category": "critical-action"
             }
           ],
-          "condition": {
-            "op": "test_ordered",
-            "testId": "12-lead-ecg"
-          }
+          "condition": null
         },
         {
           "id": "exam-to-history",
@@ -498,6 +508,10 @@
           "timeCost": 2,
           "effects": [
             {
+              "type": "order_test",
+              "testId": "12-lead-ecg"
+            },
+            {
               "type": "add_score_event",
               "actionId": "order-ecg",
               "points": 100,
@@ -505,10 +519,7 @@
               "category": "critical-action"
             }
           ],
-          "condition": {
-            "op": "test_ordered",
-            "testId": "12-lead-ecg"
-          }
+          "condition": null
         }
       ]
     },
@@ -644,6 +655,10 @@
           "nextNodeId": "troponin-wait-disaster",
           "timeCost": 60,
           "effects": [
+            {
+              "type": "order_test",
+              "testId": "troponin-i"
+            },
             {
               "type": "add_score_event",
               "actionId": "ignored-clinical-feedback",
@@ -2045,6 +2060,80 @@
         }
       ],
       "choices": []
+    },
+    "respiratory-failure-event": {
+      "id": "respiratory-failure-event",
+      "type": "event",
+      "text": "[CRITICAL] Mr. Torres's breathing has rapidly worsened. SpO2 has fallen to 84% despite high-flow oxygen. He is sitting bolt upright, gasping, coughing frothy pink-tinged sputum. Bilateral crackles now audible to the axillae — acute pulmonary oedema from failing left ventricle. He is tiring.",
+      "effects": [
+        {
+          "type": "set_vital",
+          "vital": "oxygenSaturation",
+          "value": 84
+        },
+        {
+          "type": "set_vital",
+          "vital": "respiratoryRate",
+          "value": 34
+        },
+        {
+          "type": "add_condition",
+          "conditionId": "acute-pulmonary-oedema",
+          "severity": "critical"
+        }
+      ],
+      "choices": [
+        {
+          "id": "resp-failure-niv",
+          "text": "Sit him upright, apply CPAP/NIV and IV furosemide, and escalate reperfusion immediately",
+          "nextNodeId": "cardiogenic-shock-event",
+          "timeCost": 4,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "niv-for-pulmonary-oedema",
+              "points": 50,
+              "reason": "Non-invasive ventilation and diuresis are first-line for cardiogenic pulmonary oedema while reperfusion is arranged — correct supportive escalation",
+              "category": "critical-action"
+            }
+          ],
+          "condition": null
+        },
+        {
+          "id": "resp-failure-intubate-delay",
+          "text": "Proceed straight to intubation and mechanical ventilation before reassessing reperfusion strategy",
+          "nextNodeId": "cardiogenic-shock-event",
+          "timeCost": 12,
+          "effects": [
+            {
+              "type": "add_score_event",
+              "actionId": "premature-intubation-delay",
+              "points": -75,
+              "reason": "Trialling NIV with diuresis first is preferred when feasible — premature intubation costs critical time better spent activating the reperfusion pathway",
+              "category": "penalty"
+            }
+          ],
+          "condition": null
+        }
+      ]
+    }
+  },
+  "freeActionEffects": {
+    "tests": {
+      "12-lead-ecg": [
+        {
+          "type": "append_narrative",
+          "narrativeType": "system",
+          "text": "🫀 12-lead ECG ordered and monitor attached — appropriate immediate first move in undifferentiated chest pain. The printout will be reviewed momentarily."
+        },
+        {
+          "type": "add_score_event",
+          "actionId": "order-ecg-via-menu",
+          "points": 10,
+          "reason": "ECG ordered promptly via the tests menu — clinically appropriate; full diagnostic credit is awarded on interpretation of the result",
+          "category": "optional-bonus"
+        }
+      ]
     }
   }
 }

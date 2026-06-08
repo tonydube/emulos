@@ -6,8 +6,14 @@
     "isFatal": false,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 5 },
-        { "atMinute": 120, "value": 5 }
+        {
+          "atMinute": 0,
+          "value": 5
+        },
+        {
+          "atMinute": 120,
+          "value": 5
+        }
       ]
     }
   },
@@ -24,22 +30,58 @@
     "isFatal": true,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 5 },
-        { "atMinute": 30, "value": 15 },
-        { "atMinute": 60, "value": 20 },
-        { "atMinute": 90, "value": 10 },
-        { "atMinute": 120, "value": -50 }
+        {
+          "atMinute": 0,
+          "value": 5
+        },
+        {
+          "atMinute": 30,
+          "value": 15
+        },
+        {
+          "atMinute": 60,
+          "value": 20
+        },
+        {
+          "atMinute": 90,
+          "value": 10
+        },
+        {
+          "atMinute": 120,
+          "value": -50
+        }
       ],
       "oxygenSaturation": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 60, "value": -4 },
-        { "atMinute": 90, "value": -8 },
-        { "atMinute": 120, "value": -15 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 60,
+          "value": -4
+        },
+        {
+          "atMinute": 90,
+          "value": -8
+        },
+        {
+          "atMinute": 120,
+          "value": -15
+        }
       ],
       "painScore": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 60, "value": 1 },
-        { "atMinute": 120, "value": 2 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 60,
+          "value": 1
+        },
+        {
+          "atMinute": 120,
+          "value": 2
+        }
       ]
     },
     "thresholdEvents": [
@@ -64,8 +106,14 @@
     "isFatal": false,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 2 },
-        { "atMinute": 120, "value": 8 }
+        {
+          "atMinute": 0,
+          "value": 2
+        },
+        {
+          "atMinute": 120,
+          "value": 8
+        }
       ]
     }
   },
@@ -76,14 +124,32 @@
     "isFatal": true,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 20 },
-        { "atMinute": 30, "value": 40 },
-        { "atMinute": 60, "value": -60 }
+        {
+          "atMinute": 0,
+          "value": 20
+        },
+        {
+          "atMinute": 30,
+          "value": 40
+        },
+        {
+          "atMinute": 60,
+          "value": -60
+        }
       ],
       "oxygenSaturation": [
-        { "atMinute": 0, "value": -5 },
-        { "atMinute": 30, "value": -12 },
-        { "atMinute": 60, "value": -25 }
+        {
+          "atMinute": 0,
+          "value": -5
+        },
+        {
+          "atMinute": 30,
+          "value": -12
+        },
+        {
+          "atMinute": 60,
+          "value": -25
+        }
       ]
     },
     "thresholdEvents": [
@@ -102,24 +168,60 @@
     "isFatal": true,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 10 },
-        { "atMinute": 30, "value": 20 },
-        { "atMinute": 60, "value": 35 }
+        {
+          "atMinute": 0,
+          "value": 10
+        },
+        {
+          "atMinute": 30,
+          "value": 20
+        },
+        {
+          "atMinute": 60,
+          "value": 35
+        }
       ],
       "bloodPressure.systolic": [
-        { "atMinute": 0, "value": -8 },
-        { "atMinute": 30, "value": -20 },
-        { "atMinute": 60, "value": -45 }
+        {
+          "atMinute": 0,
+          "value": -8
+        },
+        {
+          "atMinute": 30,
+          "value": -20
+        },
+        {
+          "atMinute": 60,
+          "value": -45
+        }
       ],
       "oxygenSaturation": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 30, "value": -2 },
-        { "atMinute": 60, "value": -6 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 30,
+          "value": -2
+        },
+        {
+          "atMinute": 60,
+          "value": -6
+        }
       ],
       "painScore": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 30, "value": 2 },
-        { "atMinute": 60, "value": 4 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 30,
+          "value": 2
+        },
+        {
+          "atMinute": 60,
+          "value": 4
+        }
       ]
     },
     "thresholdEvents": [
@@ -138,14 +240,32 @@
     "isFatal": true,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 25 },
-        { "atMinute": 20, "value": 50 },
-        { "atMinute": 40, "value": -80 }
+        {
+          "atMinute": 0,
+          "value": 25
+        },
+        {
+          "atMinute": 20,
+          "value": 50
+        },
+        {
+          "atMinute": 40,
+          "value": -80
+        }
       ],
       "bloodPressure.systolic": [
-        { "atMinute": 0, "value": -20 },
-        { "atMinute": 20, "value": -50 },
-        { "atMinute": 40, "value": -80 }
+        {
+          "atMinute": 0,
+          "value": -20
+        },
+        {
+          "atMinute": 20,
+          "value": -50
+        },
+        {
+          "atMinute": 40,
+          "value": -80
+        }
       ]
     }
   },
@@ -156,18 +276,42 @@
     "isFatal": false,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 5 },
-        { "atMinute": 60, "value": 10 },
-        { "atMinute": 120, "value": 15 }
+        {
+          "atMinute": 0,
+          "value": 5
+        },
+        {
+          "atMinute": 60,
+          "value": 10
+        },
+        {
+          "atMinute": 120,
+          "value": 15
+        }
       ],
       "oxygenSaturation": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 60, "value": -2 },
-        { "atMinute": 120, "value": -4 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 60,
+          "value": -2
+        },
+        {
+          "atMinute": 120,
+          "value": -4
+        }
       ],
       "painScore": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 60, "value": 1 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 60,
+          "value": 1
+        }
       ]
     }
   },
@@ -178,24 +322,60 @@
     "isFatal": true,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 10 },
-        { "atMinute": 30, "value": 22 },
-        { "atMinute": 60, "value": 35 }
+        {
+          "atMinute": 0,
+          "value": 10
+        },
+        {
+          "atMinute": 30,
+          "value": 22
+        },
+        {
+          "atMinute": 60,
+          "value": 35
+        }
       ],
       "bloodPressure.systolic": [
-        { "atMinute": 0, "value": -5 },
-        { "atMinute": 30, "value": -22 },
-        { "atMinute": 60, "value": -42 }
+        {
+          "atMinute": 0,
+          "value": -5
+        },
+        {
+          "atMinute": 30,
+          "value": -22
+        },
+        {
+          "atMinute": 60,
+          "value": -42
+        }
       ],
       "oxygenSaturation": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 30, "value": -2 },
-        { "atMinute": 60, "value": -6 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 30,
+          "value": -2
+        },
+        {
+          "atMinute": 60,
+          "value": -6
+        }
       ],
       "painScore": [
-        { "atMinute": 0, "value": 0 },
-        { "atMinute": 30, "value": 1 },
-        { "atMinute": 60, "value": 2 }
+        {
+          "atMinute": 0,
+          "value": 0
+        },
+        {
+          "atMinute": 30,
+          "value": 1
+        },
+        {
+          "atMinute": 60,
+          "value": 2
+        }
       ]
     }
   },
@@ -206,13 +386,28 @@
     "isFatal": true,
     "vitalProgression": {
       "bloodPressure.systolic": [
-        { "atMinute": 0, "value": 5 },
-        { "atMinute": 30, "value": 18 },
-        { "atMinute": 60, "value": 30 }
+        {
+          "atMinute": 0,
+          "value": 5
+        },
+        {
+          "atMinute": 30,
+          "value": 18
+        },
+        {
+          "atMinute": 60,
+          "value": 30
+        }
       ],
       "heartRate": [
-        { "atMinute": 0, "value": 3 },
-        { "atMinute": 60, "value": 8 }
+        {
+          "atMinute": 0,
+          "value": 3
+        },
+        {
+          "atMinute": 60,
+          "value": 8
+        }
       ]
     },
     "thresholdEvents": [
@@ -231,25 +426,64 @@
     "isFatal": true,
     "vitalProgression": {
       "heartRate": [
-        { "atMinute": 0, "value": 10 },
-        { "atMinute": 30, "value": 20 },
-        { "atMinute": 60, "value": 35 },
-        { "atMinute": 90, "value": -60 }
+        {
+          "atMinute": 0,
+          "value": 10
+        },
+        {
+          "atMinute": 30,
+          "value": 20
+        },
+        {
+          "atMinute": 60,
+          "value": 35
+        },
+        {
+          "atMinute": 90,
+          "value": -60
+        }
       ],
       "bloodPressure.systolic": [
-        { "atMinute": 0, "value": -5 },
-        { "atMinute": 30, "value": -15 },
-        { "atMinute": 60, "value": -30 },
-        { "atMinute": 90, "value": -50 }
+        {
+          "atMinute": 0,
+          "value": -5
+        },
+        {
+          "atMinute": 30,
+          "value": -15
+        },
+        {
+          "atMinute": 60,
+          "value": -30
+        },
+        {
+          "atMinute": 90,
+          "value": -50
+        }
       ],
       "oxygenSaturation": [
-        { "atMinute": 0, "value": -2 },
-        { "atMinute": 30, "value": -5 },
-        { "atMinute": 60, "value": -10 }
+        {
+          "atMinute": 0,
+          "value": -2
+        },
+        {
+          "atMinute": 30,
+          "value": -5
+        },
+        {
+          "atMinute": 60,
+          "value": -10
+        }
       ],
       "temperature": [
-        { "atMinute": 0, "value": 0.3 },
-        { "atMinute": 60, "value": 0.5 }
+        {
+          "atMinute": 0,
+          "value": 0.3
+        },
+        {
+          "atMinute": 60,
+          "value": 0.5
+        }
       ]
     },
     "thresholdEvents": [
@@ -268,12 +502,24 @@
     "isFatal": false,
     "vitalProgression": {
       "temperature": [
-        { "atMinute": 0, "value": 0.2 },
-        { "atMinute": 60, "value": 0.3 }
+        {
+          "atMinute": 0,
+          "value": 0.2
+        },
+        {
+          "atMinute": 60,
+          "value": 0.3
+        }
       ],
       "heartRate": [
-        { "atMinute": 0, "value": 5 },
-        { "atMinute": 60, "value": 10 }
+        {
+          "atMinute": 0,
+          "value": 5
+        },
+        {
+          "atMinute": 60,
+          "value": 10
+        }
       ]
     }
   },
@@ -282,5 +528,41 @@
     "name": "Malassezia Otitis Externa (Canine)",
     "category": "dermatologic",
     "isFatal": false
+  },
+  "acute-pulmonary-oedema": {
+    "id": "acute-pulmonary-oedema",
+    "name": "Acute Cardiogenic Pulmonary Oedema",
+    "category": "cardiovascular",
+    "isFatal": true,
+    "vitalProgression": {
+      "oxygenSaturation": [
+        {
+          "atMinute": 0,
+          "value": -3
+        },
+        {
+          "atMinute": 20,
+          "value": -8
+        }
+      ],
+      "respiratoryRate": [
+        {
+          "atMinute": 0,
+          "value": 4
+        },
+        {
+          "atMinute": 20,
+          "value": 8
+        }
+      ]
+    },
+    "thresholdEvents": [
+      {
+        "vital": "oxygenSaturation",
+        "operator": "lte",
+        "value": 80,
+        "eventNodeId": "vf-arrest-event"
+      }
+    ]
   }
 }

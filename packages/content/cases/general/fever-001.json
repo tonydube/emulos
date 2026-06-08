@@ -47,7 +47,10 @@
         }
       ]
     },
-    "riskFactors": ["active-smoker", "asthma-mild-intermittent"]
+    "riskFactors": [
+      "active-smoker",
+      "asthma-mild-intermittent"
+    ]
   },
   "scoring": {
     "maxScore": 1000,
@@ -104,7 +107,7 @@
       {
         "actionId": "severity-scored",
         "points": 75,
-        "isMandatory": false,
+        "isMandatory": true,
         "label": "CAP severity assessed (CURB-65 or clinical equivalent)"
       },
       {
@@ -173,8 +176,14 @@
           "condition": {
             "op": "or",
             "conditions": [
-              { "op": "has_knowledge", "knowledgeId": "oxygen-applied" },
-              { "op": "has_knowledge", "knowledgeId": "med-oxygen-given" }
+              {
+                "op": "has_knowledge",
+                "knowledgeId": "oxygen-applied"
+              },
+              {
+                "op": "has_knowledge",
+                "knowledgeId": "med-oxygen-given"
+              }
             ]
           },
           "hint": "Good — oxygen is on. The next step is already on screen: choose 'Oxygen is running — now take a focused history' from the options below. Work through the respiratory symptoms, systemic history, and PMHx sections, then proceed to investigations. A chest X-ray and blood cultures before antibiotics are your two most critical next steps."
@@ -219,8 +228,14 @@
           "condition": {
             "op": "or",
             "conditions": [
-              { "op": "has_knowledge", "knowledgeId": "oxygen-applied" },
-              { "op": "has_knowledge", "knowledgeId": "med-oxygen-given" }
+              {
+                "op": "has_knowledge",
+                "knowledgeId": "oxygen-applied"
+              },
+              {
+                "op": "has_knowledge",
+                "knowledgeId": "med-oxygen-given"
+              }
             ]
           }
         },
@@ -243,8 +258,14 @@
             "condition": {
               "op": "or",
               "conditions": [
-                { "op": "has_knowledge", "knowledgeId": "oxygen-applied" },
-                { "op": "has_knowledge", "knowledgeId": "med-oxygen-given" }
+                {
+                  "op": "has_knowledge",
+                  "knowledgeId": "oxygen-applied"
+                },
+                {
+                  "op": "has_knowledge",
+                  "knowledgeId": "med-oxygen-given"
+                }
               ]
             }
           }
@@ -563,12 +584,30 @@
           "nextNodeId": "bloods-result",
           "timeCost": 15,
           "effects": [
-            { "type": "order_test", "testId": "cbc" },
-            { "type": "order_test", "testId": "bmp" },
-            { "type": "order_test", "testId": "crp" },
-            { "type": "order_test", "testId": "blood-cultures" },
-            { "type": "order_test", "testId": "procalcitonin" },
-            { "type": "order_test", "testId": "lactate" },
+            {
+              "type": "order_test",
+              "testId": "cbc"
+            },
+            {
+              "type": "order_test",
+              "testId": "bmp"
+            },
+            {
+              "type": "order_test",
+              "testId": "crp"
+            },
+            {
+              "type": "order_test",
+              "testId": "blood-cultures"
+            },
+            {
+              "type": "order_test",
+              "testId": "procalcitonin"
+            },
+            {
+              "type": "order_test",
+              "testId": "lactate"
+            },
             {
               "type": "add_score_event",
               "actionId": "bloods-drawn",
@@ -581,7 +620,25 @@
               "actionId": "blood-cultures-before-abx",
               "points": 100,
               "reason": "Blood cultures collected before antibiotics — correct practice that preserves microbiological data",
-              "category": "critical-action"
+              "category": "critical-action",
+              "condition": {
+                "op": "not",
+                "condition": {
+                  "op": "has_knowledge",
+                  "knowledgeId": "antibiotics-given"
+                }
+              }
+            },
+            {
+              "type": "add_score_event",
+              "actionId": "blood-cultures-late",
+              "points": -30,
+              "reason": "Blood cultures collected as part of this panel, but antibiotics had already been administered — diagnostic yield significantly reduced",
+              "category": "penalty",
+              "condition": {
+                "op": "has_knowledge",
+                "knowledgeId": "antibiotics-given"
+              }
             },
             {
               "type": "add_knowledge",
@@ -1025,7 +1082,10 @@
       "type": "event",
       "text": "30 minutes later — Ward Nurse Alert\n\nThe ward nurse pages you urgently. Daniel's observations:\n\nHR 118 | BP 98/60 | RR 26 | SpO₂ 89% on 2L O₂ | Temp 39.6°C\n\nHe is increasingly confused and cannot tell you today's date. He now meets Sepsis-3 criteria — new organ dysfunction has developed since admission.\n\nThe ward team have no management plan to act on. There are no standing antibiotic orders, no fluid plan, no escalation criteria documented.",
       "effects": [
-        { "type": "add_knowledge", "knowledgeId": "sepsis-developed" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "sepsis-developed"
+        },
         {
           "type": "add_score_event",
           "actionId": "admitted-without-treatment",
@@ -1033,14 +1093,26 @@
           "reason": "Patient admitted to ward without antibiotics, diagnosis, or management plan — deteriorated to sepsis",
           "category": "penalty"
         },
-        { "type": "adjust_vital", "vital": "heartRate", "delta": 14 },
+        {
+          "type": "adjust_vital",
+          "vital": "heartRate",
+          "delta": 14
+        },
         {
           "type": "adjust_vital",
           "vital": "bloodPressure.systolic",
           "delta": -18
         },
-        { "type": "adjust_vital", "vital": "oxygenSaturation", "delta": -5 },
-        { "type": "adjust_vital", "vital": "temperature", "delta": 0.7 }
+        {
+          "type": "adjust_vital",
+          "vital": "oxygenSaturation",
+          "delta": -5
+        },
+        {
+          "type": "adjust_vital",
+          "vital": "temperature",
+          "delta": 0.7
+        }
       ],
       "choices": [
         {
@@ -1076,7 +1148,10 @@
       "outcomeId": "outcome-ward-no-treatment",
       "text": "Daniel deteriorates to sepsis on the ward.\n\nWithin 30 minutes of admission, his observations collapse. The ward team have no management plan to act on — no standing antibiotic orders, no fluid prescription, no escalation criteria documented. They escalate to the medical registrar, who transfers him to the High Dependency Unit.\n\nHDU course: IV antibiotics commenced, vasopressors required overnight, non-invasive ventilation for 18 hours. Stepped down day 4, discharged day 9.\n\n─────────────────────────────────────────────\nDEBRIEF\n\nYou admitted Daniel to the ward before establishing treatment.\n\nAdmission is a disposition decision — it determines where the patient goes, not what happens to them. The ward is a monitoring environment, not a resuscitation space. Without IV antibiotics, IV fluids, and a documented management plan already in motion at the time of admission:\n• The ward team received an acutely unwell, untreated patient\n• There were no standing orders to guide escalation\n• When Daniel deteriorated, there was nothing in place to fall back on\n\nThe correct sequence for moderate-severe CAP:\n  ✗  Admit → then treat (too late — patient deteriorates in transit)\n  ✓  Diagnose → treat (IV antibiotics + O₂ + fluids in ED) → then admit with a plan\n\nDoor-to-antibiotic time is measured from diagnosis, not from ward arrival. Starting antibiotics in the ED before admission is a measurable quality standard — and the standard you missed here.",
       "effects": [
-        { "type": "add_knowledge", "knowledgeId": "ward-no-treatment-end" }
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "ward-no-treatment-end"
+        }
       ]
     },
     "delayed-treatment-path": {
@@ -1218,7 +1293,10 @@
   "freeActionEffects": {
     "tests": {
       "chest-xray": [
-        { "type": "result_test", "testId": "chest-xray" },
+        {
+          "type": "result_test",
+          "testId": "chest-xray"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1248,13 +1326,19 @@
         }
       ],
       "cbc": [
-        { "type": "result_test", "testId": "cbc" },
+        {
+          "type": "result_test",
+          "testId": "cbc"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
           "text": "CBC back. WBC is elevated with a neutrophilia — consistent with an acute bacterial process. Haemoglobin is normal, platelets are normal. The picture points to a focal bacterial infection, not a systemic or haematological cause."
         },
-        { "type": "add_knowledge", "knowledgeId": "bloods-resulted" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "bloods-resulted"
+        },
         {
           "type": "add_score_event",
           "actionId": "bloods-drawn",
@@ -1264,7 +1348,10 @@
         }
       ],
       "bmp": [
-        { "type": "result_test", "testId": "bmp" },
+        {
+          "type": "result_test",
+          "testId": "bmp"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1272,13 +1359,19 @@
         }
       ],
       "crp": [
-        { "type": "result_test", "testId": "crp" },
+        {
+          "type": "result_test",
+          "testId": "crp"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
           "text": "CRP is markedly elevated — this level of inflammation is consistent with a significant bacterial infection. Combined with the CXR findings and clinical picture, it reinforces the diagnosis of CAP and the need for prompt antibiotic treatment."
         },
-        { "type": "add_knowledge", "knowledgeId": "bacterial-markers-high" }
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "bacterial-markers-high"
+        }
       ],
       "blood-cultures": [
         {
@@ -1302,7 +1395,10 @@
             "knowledgeId": "antibiotics-given"
           }
         },
-        { "type": "add_knowledge", "knowledgeId": "blood-cultures-drawn" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "blood-cultures-drawn"
+        },
         {
           "type": "add_score_event",
           "actionId": "blood-cultures-before-abx",
@@ -1319,7 +1415,10 @@
         }
       ],
       "procalcitonin": [
-        { "type": "result_test", "testId": "procalcitonin" },
+        {
+          "type": "result_test",
+          "testId": "procalcitonin"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1327,7 +1426,10 @@
         }
       ],
       "lactate": [
-        { "type": "result_test", "testId": "lactate" },
+        {
+          "type": "result_test",
+          "testId": "lactate"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1335,7 +1437,10 @@
         }
       ],
       "abg": [
-        { "type": "result_test", "testId": "abg" },
+        {
+          "type": "result_test",
+          "testId": "abg"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1343,13 +1448,19 @@
         }
       ],
       "urinalysis": [
-        { "type": "result_test", "testId": "urinalysis" },
+        {
+          "type": "result_test",
+          "testId": "urinalysis"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
           "text": "Urinalysis: clear, leukocyte esterase negative, nitrites negative, WBC 0–2/hpf — within normal limits. A urinary source has been effectively excluded. While it is always appropriate to consider urinary sepsis in a febrile patient, Daniel has no urinary symptoms whatsoever and his clinical picture is entirely respiratory. This test adds 20 minutes without changing your management — the higher-priority workup (CXR, bloods) should take precedence."
         },
-        { "type": "add_knowledge", "knowledgeId": "uti-excluded-on-ua" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "uti-excluded-on-ua"
+        },
         {
           "type": "add_score_event",
           "actionId": "urinalysis-low-yield",
@@ -1359,13 +1470,19 @@
         }
       ],
       "respiratory-viral-panel": [
-        { "type": "result_test", "testId": "respiratory-viral-panel" },
+        {
+          "type": "result_test",
+          "testId": "respiratory-viral-panel"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
           "text": "Multiplex respiratory viral PCR: influenza A/B negative, RSV negative, SARS-CoV-2 negative, rhinovirus negative — no common respiratory viruses detected. This further supports a bacterial aetiology. Combined with the elevated inflammatory markers and right lower lobe consolidation on CXR, community-acquired pneumonia caused by a bacterial organism is now your working diagnosis. A negative viral panel is also useful for antibiotic stewardship — it removes any residual hesitation about committing to antibacterial treatment."
         },
-        { "type": "add_knowledge", "knowledgeId": "viral-causes-excluded" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "viral-causes-excluded"
+        },
         {
           "type": "add_score_event",
           "actionId": "viral-panel-ordered",
@@ -1375,7 +1492,10 @@
         }
       ],
       "sputum-culture": [
-        { "type": "result_test", "testId": "sputum-culture" },
+        {
+          "type": "result_test",
+          "testId": "sputum-culture"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1404,7 +1524,10 @@
           "reason": "Supplemental oxygen applied for SpO₂ < 95% — correct first step",
           "category": "critical-action"
         },
-        { "type": "add_knowledge", "knowledgeId": "oxygen-applied" }
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "oxygen-applied"
+        }
       ],
       "amoxicillin-clavulanate-iv": [
         {
@@ -1419,8 +1542,16 @@
           "reason": "Appropriate beta-lactam antibiotic (amoxicillin-clavulanate IV) administered — core CAP treatment",
           "category": "critical-action"
         },
-        { "type": "adjust_vital", "vital": "heartRate", "delta": -8 },
-        { "type": "adjust_vital", "vital": "oxygenSaturation", "delta": 2 },
+        {
+          "type": "adjust_vital",
+          "vital": "heartRate",
+          "delta": -8
+        },
+        {
+          "type": "adjust_vital",
+          "vital": "oxygenSaturation",
+          "delta": 2
+        },
         {
           "type": "add_score_event",
           "actionId": "redundant-beta-lactam",
@@ -1432,10 +1563,16 @@
             "knowledgeId": "antibiotics-given"
           }
         },
-        { "type": "add_knowledge", "knowledgeId": "antibiotics-given" }
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "antibiotics-given"
+        }
       ],
       "doxycycline-po": [
-        { "type": "add_knowledge", "knowledgeId": "atypical-cover-given" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "atypical-cover-given"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1462,8 +1599,16 @@
           "narrativeType": "narrative",
           "text": "Paracetamol 1 g IV administered. Within 30 minutes Daniel's pleuritic chest pain eases noticeably and his temperature begins to trend down. Regular paracetamol is first-line analgesia for pleuritic pain — it is safe with his mildly elevated creatinine (unlike NSAIDs), has a reliable antipyretic effect, and improves patient comfort while you work through the definitive workup."
         },
-        { "type": "adjust_vital", "vital": "temperature", "delta": -0.4 },
-        { "type": "adjust_vital", "vital": "painScore", "delta": -2 }
+        {
+          "type": "adjust_vital",
+          "vital": "temperature",
+          "delta": -0.4
+        },
+        {
+          "type": "adjust_vital",
+          "vital": "painScore",
+          "delta": -2
+        }
       ],
       "ceftriaxone": [
         {
@@ -1478,8 +1623,16 @@
           "reason": "Antibiotic (ceftriaxone) administered — appropriate beta-lactam for CAP; note: add atypical cover (doxycycline) to complete dual-agent therapy",
           "category": "critical-action"
         },
-        { "type": "adjust_vital", "vital": "heartRate", "delta": -6 },
-        { "type": "adjust_vital", "vital": "oxygenSaturation", "delta": 1 },
+        {
+          "type": "adjust_vital",
+          "vital": "heartRate",
+          "delta": -6
+        },
+        {
+          "type": "adjust_vital",
+          "vital": "oxygenSaturation",
+          "delta": 1
+        },
         {
           "type": "add_score_event",
           "actionId": "redundant-beta-lactam",
@@ -1491,7 +1644,10 @@
             "knowledgeId": "antibiotics-given"
           }
         },
-        { "type": "add_knowledge", "knowledgeId": "antibiotics-given" }
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "antibiotics-given"
+        }
       ],
       "ibuprofen": [
         {
@@ -1499,8 +1655,16 @@
           "narrativeType": "narrative",
           "text": "Ibuprofen 400 mg PO administered for pleuritic pain and fever. NSAIDs are effective analgesics and have an antipyretic effect — pleuritic pain often responds well to them. However, Daniel has mild creatinine elevation consistent with dehydration. NSAIDs inhibit renal prostaglandin synthesis and can worsen pre-renal acute kidney injury. Paracetamol is the safer first-line choice here. If NSAIDs are continued, monitor renal function closely and ensure adequate fluid resuscitation."
         },
-        { "type": "adjust_vital", "vital": "temperature", "delta": -0.3 },
-        { "type": "adjust_vital", "vital": "painScore", "delta": -2 },
+        {
+          "type": "adjust_vital",
+          "vital": "temperature",
+          "delta": -0.3
+        },
+        {
+          "type": "adjust_vital",
+          "vital": "painScore",
+          "delta": -2
+        },
         {
           "type": "add_score_event",
           "actionId": "nsaid-renal-concern",
@@ -1533,7 +1697,10 @@
             "knowledgeId": "antibiotics-given"
           }
         },
-        { "type": "add_knowledge", "knowledgeId": "blood-cultures-drawn" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "blood-cultures-drawn"
+        },
         {
           "type": "add_score_event",
           "actionId": "blood-cultures-before-abx",
@@ -1564,7 +1731,10 @@
         }
       ],
       "admit-to-ward": [
-        { "type": "add_knowledge", "knowledgeId": "admitted-to-ward" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "admitted-to-ward"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1584,7 +1754,10 @@
         }
       ],
       "iv-access-peripheral": [
-        { "type": "add_knowledge", "knowledgeId": "iv-access-established" },
+        {
+          "type": "add_knowledge",
+          "knowledgeId": "iv-access-established"
+        },
         {
           "type": "append_narrative",
           "narrativeType": "narrative",
@@ -1606,11 +1779,20 @@
       {
         "op": "and",
         "conditions": [
-          { "op": "has_knowledge", "knowledgeId": "antibiotics-given" },
-          { "op": "has_knowledge", "knowledgeId": "admitted-to-ward" }
+          {
+            "op": "has_knowledge",
+            "knowledgeId": "antibiotics-given"
+          },
+          {
+            "op": "has_knowledge",
+            "knowledgeId": "admitted-to-ward"
+          }
         ]
       },
-      { "op": "has_knowledge", "knowledgeId": "ward-no-treatment-end" }
+      {
+        "op": "has_knowledge",
+        "knowledgeId": "ward-no-treatment-end"
+      }
     ]
   },
   "relevantTests": [

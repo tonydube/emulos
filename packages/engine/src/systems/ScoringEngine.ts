@@ -91,7 +91,18 @@ function calculateScore(
     }
   }
 
-  const withBonus = raw + timeBonusEarned;
+  // 2b. Deduct for missed *mandatory* critical actions. Without this, a
+  //     player can skip a listed critical action entirely (never incurring
+  //     its points, but also never penalised) and still reach a perfect
+  //     score if other bonuses make up the difference. Each missed mandatory
+  //     critical action costs its full point value, so omitting it is always
+  //     strictly worse than completing it.
+  const hitActionIdsForPenalty = new Set(state.score.events.map((e) => e.actionId));
+  const missedMandatoryPenalty = scoring.criticalActions
+    .filter((ca) => ca.isMandatory && !hitActionIdsForPenalty.has(ca.actionId))
+    .reduce((sum, ca) => sum + ca.points, 0);
+
+  const withBonus = raw + timeBonusEarned - missedMandatoryPenalty;
 
   // 3. Apply score modifiers in the order they were applied.
   let afterModifiers = withBonus;
